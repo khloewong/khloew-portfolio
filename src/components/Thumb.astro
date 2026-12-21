@@ -1,0 +1,7 @@
+---
+import { url } from '../lib/url.js';
+const { p, ratio = '3 / 2', label = '' } = Astro.props;
+---
+<div class="thumb" style={`aspect-ratio:${ratio}`}>
+  {p.thumb ? <img src={url(`images/${p.thumb}`)} alt="" loading="lazy" decoding="async" /> : <span class="ph">{label}</span>}
+</div>

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from './Card.astro';
+import cfg from '../../site.config.mjs';
+import { UI } from '../i18n/ui.js';
+import { titleFor, descFor, label, areaByName } from '../lib/projects.js';
+import { embedUrl, isWeb } from '../lib/media.js';
+import { route, url } from '../lib/url.js';
+
+const { p, related, Body, lang } = Astro.props;
+const t = UI[lang];
+const area = areaByName(p.areaName);
+const fmt = area?.formats.find((f) => f.value === p.format);
+const ti = titleFor(p, lang);
+const desc = descFor(p, lang);
+const embed = embedUrl(p.video);
+const openLabel = { Video: t.openVideo, Interactive: t.openInteractive, Text: t.openText }[p.medium] || t.openOther;
+const reportHref = !p.report ? '' : isWeb(p.report) ? p.report : url(`files/${p.report}`);
+const themes = p.themes.map((v) => t.themes[v] || v).join(', ');
+const langs = p.languages.map((v) => t.languages[v] || v).join(', ');
+const hasMedia = p.thumb || embed || p.gallery.length > 0;
+const path = `project/${p.slug}/`;
+---
+<Base title={ti.text} description={desc || undefined} lang={lang} current={area ? area.slug : ''} path={path}>
+  <div class="wrap">
+    <article class="project">
+      <header class="project-head">
+        <p class="crumb">
+          {area && <a href={route(lang, `work/${area.slug}/`)}>{label(area.label, lang)}</a>}
+          {fmt && <span> / <a href={route(lang, `work/${area.slug}/${area.layout === 'media' ? '?group=format' : ''}#${fmt.slug}`)}>{fmt[lang] || fmt.en}</a></span>}
+        </p>
+        <h1 lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</h1>
+        {ti.original && <p class="orig">{t.originalTitle}: <span lang={p.nameLang === 'zh' ? 'zh-Hant' : 'en'}>{ti.original}</span></p>}
+        <dl class="headline-facts">
+          {p.year && (<div><dt>{t.year}</dt><dd>{p.year}</dd></div>)}
+          {p.role && (<div><dt>{t.role}</dt><dd>{p.role}</dd></div>)}
+          {p.affiliation && (<div><dt>{t.affiliation}</dt><dd>{p.affiliation}</dd></div>)}
+        </dl>
+      </header>
+
+      {p.thumb && <figure class="hero-img"><img src={url(`images/${p.thumb}`)} alt="" decoding="async" /></figure>}
+
+      <div class="project-body">
+        {desc && <p class="lede">{desc}</p>}
+
+        {(p.link || p.linkAlt || reportHref || p.archive) && (
+          <p class="actions">
+            {p.link && <a class="button" href={p.link} rel="noopener">{openLabel}</a>}
+            {reportHref && <a class="button quiet" href={reportHref} rel="noopener">{t.report}</a>}
+            {p.linkAlt && <a class="button quiet" href={p.linkAlt} rel="noopener">{t.otherLang}</a>}
+            {p.archive && <a class="button quiet" href={p.archive} rel="noopener">{t.archive}</a>}
+          </p>
+        )}
+
+        {embed && (
+          <section class="block" aria-label={t.video}>
+            <div class="video"><iframe src={embed} title={ti.text} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          </section>
+        )}
+
+        {p.gallery.length > 0 && (
+          <section class="block" aria-label={t.gallery}>
+            <ul class="shots">{p.gallery.map((g) => <li><img src={url(`images/${g}`)} alt="" loading="lazy" decoding="async" /></li>)}</ul>
+          </section>
+        )}
+
+        {p.impacts && (<section class="block text"><h2>{t.impacts}</h2><p>{p.impacts}</p></section>)}
+
+        {Body && (<section class="block text article" lang={p.nameLang === 'zh' ? 'zh-Hant' : 'en'}><Body /></section>)}
+
+        {(themes || langs || p.credits) && (
+          <section class="block text">
+            <dl class="facts">
+              {themes && (<><dt>{t.theme}</dt><dd>{themes}</dd></>)}
+              {langs && (<><dt>{t.language}</dt><dd>{langs}</dd></>)}
+              {p.credits && (<><dt>{t.credits}</dt><dd>{p.credits}</dd></>)}
+            </dl>
+          </section>
+        )}
+      </div>
+    </article>
+
+    {related.length > 0 && (
+      <section class="group related">
+        <h2>{t.related}</h2>
+        <ul class="cards">{related.map((r) => <Card p={r} lang={lang} />)}</ul>
+      </section>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Thumb from './Thumb.astro';
+import { titleFor } from '../lib/projects.js';
+import { route } from '../lib/url.js';
+const { p, lang, ratio = '3 / 2', label = '' } = Astro.props;
+const ti = titleFor(p, lang);
+const meta = [p.year, p.affiliation].filter(Boolean).join('  ·  ');
+---
+<li class="card">
+  <a href={route(lang, `project/${p.slug}/`)}>
+    <Thumb p={p} ratio={ratio} label={label || p.format} />
+    <span class="meta">{meta}</span>
+    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>
+  </a>
+</li>

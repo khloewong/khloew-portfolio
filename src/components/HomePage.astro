@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import cfg from '../../site.config.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { areas } from '../lib/categories.js';
+import { UI } from '../i18n/ui.js';
+import { route, url } from '../lib/url.js';
+import * as En from '../content/about.en.md';
+import * as Zh from '../content/about.zh.md';
+const { lang } = Astro.props;
+const t = UI[lang];
+const Bio = lang === 'zh' ? Zh.Content : En.Content;
+const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'public', 'images', cfg.portrait));
+---
+<Base lang={lang} current="home" path="">
+  <div class="wrap">
+    <section class="intro">
+      <div class="intro-text">
+        <h1>{cfg.siteTitle[lang]}</h1>
+        <p class="tagline">{cfg.tagline[lang]}</p>
+        <div class="bio"><Bio /></div>
+      </div>
+      <figure class="portrait">
+        {hasPortrait
+          ? <img src={url(`images/${cfg.portrait}`)} alt={cfg.portraitAlt[lang]} decoding="async" />
+          : <div class="portrait-ph"><span>{t.portraitHint}</span></div>}
+      </figure>
+    </section>
+
+    <section class="areas" id="work" aria-label={t.work}>
+      {areas.map((a) => (
+        <div class="area">
+          <h2><a href={route(lang, `work/${a.slug}/`)}>{a.label[lang] || a.label.en}</a></h2>
+          <ul>
+            {a.formats.map((f) => (
+              <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' ? '?group=format' : ''}#${f.slug}`)}>{f[lang] || f.en}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </div>
+</Base>

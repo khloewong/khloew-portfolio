@@ -1,0 +1,39 @@
+---
+// Renders groups of rows with small thumbnails (used by the Opinion page).
+import Thumb from './Thumb.astro';
+import { titleFor } from '../lib/projects.js';
+import { route } from '../lib/url.js';
+import { UI } from '../i18n/ui.js';
+const { groups, lang, hidden = false, name, jump = false } = Astro.props;
+const t = UI[lang];
+---
+<div class="group-set" data-group={name} hidden={hidden}>
+  {jump && groups.length > 1 && (
+    <nav class="jump" aria-label="Subcategories">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  )}
+  {groups.map((g) => (
+    <section class="group" id={g.id}>
+      <h2>{g.title}</h2>
+      {g.items.length === 0 && <p class="empty">{t.emptyArea}</p>}
+      <ul class="rows">
+        {g.items.map((p) => {
+          const ti = titleFor(p, lang);
+          const meta = name === 'outlet' ? [p.year] : [p.affiliation, p.year];
+          return (
+            <li class={`row${p.thumb ? ' has-img' : ''}`}>
+              <a href={route(lang, `project/${p.slug}/`)}>
+                {p.thumb && <Thumb p={p} ratio="4 / 3" />}
+                <span class="row-text">
+                  <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>
+                  <span class="meta">{meta.filter(Boolean).join('  ·  ')}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>

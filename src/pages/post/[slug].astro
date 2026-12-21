@@ -1,0 +1,20 @@
+---
+import { loadProjects } from '../../lib/projects.js';
+import { url } from '../../lib/url.js';
+export function getStaticPaths() {
+  return loadProjects().map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+const target = url(`project/${slug}/`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><p>This page has moved. <a href={target}>Continue to the new page</a>.</p></body>
+</html>

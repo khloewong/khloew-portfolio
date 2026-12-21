@@ -1,0 +1,7 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import { areaPaths } from '../../lib/paths.js';
+export const getStaticPaths = areaPaths;
+const { area } = Astro.props;
+---
+<AreaPage area={area} lang="en" />
