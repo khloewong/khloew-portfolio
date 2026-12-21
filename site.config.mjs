@@ -5,7 +5,7 @@
 export default {
   // Your GitHub username and the repository (project folder) name on GitHub.
   githubUser: 'khloewong',
-  repoName: 'khwong-portfolio',
+  repoName: 'khloew-portfolio',
 
   // Keep false while testing on the free github.io address.
   // Change to true on the day you point khloew.com at GitHub.
