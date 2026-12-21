@@ -67,20 +67,19 @@ How each column is used:
 - **Project area** and **Format** decide where a project appears. A blank Format places it under "Other" in its area.
 - **Medium** (Text, Video, Interactive, Audio, Visual) groups the Journalism page by default.
 - Journalism and Opinion pages have a "Group by" bar. Opinion groups by Format (default), Year or Outlet. Outlet uses the **Affiliation** column, so spell each outlet the same way every time.
-- **Year**, **Affiliation**, **Role** show on cards and project pages.
-- **Key impacts** shows on Research & Analytics blocks and project pages.
+- **Year** and **Affiliation** show on cards. **Role** and **Key impacts** also show on Research & Analytics blocks.
 - **Title in other language** and **Description in other language**: fill only where you have a translation. If the original title is Chinese, type the English title here, and the reverse. Visitors reading in the other language see the translation. Otherwise they see the original title.
 - A row appears if Status is `Published`. `Draft` rows show only while `includeDrafts` is `true`.
-- Slug must be unique, lowercase, with hyphens. It becomes the web address: `/project/your-slug/`.
+- Slug must be unique, lowercase, with hyphens. It identifies the row internally; project-detail pages are not generated.
+- Cards link directly to published work and open it in a new tab. English uses Link URL, then Report or PDF, Video, and Archive URL. Chinese uses Link URL (other language), then Link URL, Report or PDF, Video, and Archive URL. If all are blank, the card is not clickable.
 - Anything left blank is simply not shown.
 
 ## Part D2: Add images, video and reports
 
 1. **Thumbnails and photographs:** copy image files into the `public/images` folder. Use JPG, about 1600 pixels wide, under 500 KB each. In the spreadsheet, type only the file name in **Thumbnail file** (for example `001-cover.jpg`).
-2. **More pictures on a project page:** put several file names in **Gallery images**, separated by a semicolon.
-3. **Video on a project page:** paste a YouTube or Vimeo address in **Video embed URL**. The video plays on the page.
-4. **Reports:** copy the PDF into `public/files`, then type its file name in **Report or PDF**. A web address also works.
-5. If a file name is typed wrongly or the file is missing, the site shows a grey placeholder instead of breaking.
+2. **Video:** paste a YouTube or Vimeo address in **Video embed URL**. It is used as a card destination when higher-priority links are blank.
+3. **Reports:** copy the PDF into `public/files`, then type its file name in **Report or PDF**. A web address also works and is used after Link URL.
+4. If a thumbnail name is wrong or the file is missing, the site shows a grey placeholder instead of breaking.
 
 ## Part D4: Rename areas and subcategories
 
