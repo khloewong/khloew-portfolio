@@ -37,6 +37,15 @@ test('loads every published project, including records without slugs', () => {
   assert.ok(projects.some((project) => project.id === '058' && !project.slug));
 });
 
+test('loads all Public Sharing records without slugs', () => {
+  const publicSharing = loadProjects().filter((project) => project.areaName === 'Public Sharing');
+
+  assert.deepEqual(
+    publicSharing.map((project) => project.id).sort(),
+    ['0', '053', '054', '055', '056', '057', '058', '059'],
+  );
+});
+
 test('groups bilingual projects under each of their languages', () => {
   const groups = groupByLanguage([
     { id: 'bilingual', languages: ['English', 'Chinese'] },

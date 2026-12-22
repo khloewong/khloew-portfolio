@@ -1,33 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
-import Card from './Card.astro';
-import Thumb from './Thumb.astro';
 import Groups from './Groups.astro';
-import cfg from '../../site.config.mjs';
+import FeatureGroups from './FeatureGroups.astro';
+import GalleryGroups from './GalleryGroups.astro';
 import { UI } from '../i18n/ui.js';
 import RowGroups from './RowGroups.astro';
-import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, titleFor, label } from '../lib/projects.js';
+import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
-import { projectLink } from '../lib/project-links.js';
 
 const { area, lang } = Astro.props;
 const t = UI[lang];
 const projects = loadProjects().filter((p) => p.areaName === area.name);
 const fmtGroups = groupByFormat(area, projects, lang);
-const themeLabel = (v) => t.themes[v] || v;
 const areaTitle = label(area.label, lang);
-const modes = area.layout === 'media'
-  ? [
-      { key: 'format', label: t.byFormat, groups: fmtGroups },
-      { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
-      { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
-    ]
-  : [
-      { key: 'format', label: t.byFormat, groups: fmtGroups },
-      { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
-      { key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) },
-      { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
-    ];
+const modes = [
+  { key: 'format', label: t.byFormat, groups: fmtGroups },
+  { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
+  ...(area.layout === 'opinion' || area.layout === 'research'
+    ? [{ key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) }]
+    : []),
+  { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
+];
 ---
 <Base title={areaTitle} lang={lang} current={area.slug} path={`work/${area.slug}/`}>
   <div class="wrap">
@@ -39,8 +32,7 @@ const modes = area.layout === 'media'
 
     {projects.length === 0 && <p class="empty">{t.emptyArea}</p>}
 
-    {/* JOURNALISM and OPINION: a "group by" bar. The first button is the default view. */}
-    {(area.layout === 'media' || area.layout === 'opinion') && projects.length > 0 && (
+    {projects.length > 0 && (
       <>
         <div class="groupbar" role="group" aria-label={t.groupBy}>
           <span>{t.groupBy}</span>
@@ -48,7 +40,11 @@ const modes = area.layout === 'media'
         </div>
         {modes.map((m, i) => area.layout === 'media'
           ? <Groups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />
-          : <RowGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} jump={m.key === 'format'} />)}
+          : area.layout === 'opinion'
+            ? <RowGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} jump={m.key === 'format'} />
+            : area.layout === 'research'
+              ? <FeatureGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />
+              : <GalleryGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />)}
         <script>
           const sets = Array.from(document.querySelectorAll('.group-set'));
           const buttons = Array.from(document.querySelectorAll('.groupbar button'));
@@ -65,65 +61,5 @@ const modes = area.layout === 'media'
       </>
     )}
 
-    {/* RESEARCH: few projects, each a large block with details */}
-    {area.layout === 'research' && fmtGroups.map((g) => (
-      <section class="group" id={g.id}>
-        <h2>{g.title}</h2>
-        {g.items.map((p) => {
-          const ti = titleFor(p, lang);
-          const href = projectLink(p, lang);
-          return (
-            <article class="feature">
-              {href
-                ? <a class="feature-img" href={href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></a>
-                : <div class="feature-img" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></div>}
-              <div class="feature-body">
-                <h3>
-                  {href
-                    ? <a href={href} target="_blank" rel="noopener noreferrer" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</a>
-                    : <span lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>}
-                </h3>
-                <dl class="facts">
-                  {p.themes.length > 0 && (<><dt>{t.theme}</dt><dd>{p.themes.map(themeLabel).join(', ')}</dd></>)}
-                  {p.affiliation && (<><dt>{t.affiliation}</dt><dd>{p.affiliation}</dd></>)}
-                  {p.year && (<><dt>{t.year}</dt><dd>{p.year}</dd></>)}
-                  {p.role && (<><dt>{t.role}</dt><dd>{p.role}</dd></>)}
-                </dl>
-                {p.impacts && (<div class="impact"><h4>{t.impacts}</h4><p>{p.impacts}</p></div>)}
-                {href && <p><a class="more" href={href} target="_blank" rel="noopener noreferrer">{t.openOther}</a></p>}
-              </div>
-            </article>
-          );
-        })}
-      </section>
-    ))}
-
-    {/* ARTS: large, image-first gallery */}
-    {area.layout === 'gallery' && fmtGroups.map((g) => (
-      <section class="group gallery-group" id={g.id}>
-        <h2>{g.title}</h2>
-        <ul class="gallery">
-          {g.items.map((p) => {
-            const ti = titleFor(p, lang);
-            const href = projectLink(p, lang);
-            return (
-              <li class="tile">
-                {href ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    <Thumb p={p} ratio="auto" label={p.format} />
-                    <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span><span class="meta">{p.year}</span></span>
-                  </a>
-                ) : (
-                  <div class="tile-content">
-                    <Thumb p={p} ratio="auto" label={p.format} />
-                    <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span><span class="meta">{p.year}</span></span>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
   </div>
 </Base>
