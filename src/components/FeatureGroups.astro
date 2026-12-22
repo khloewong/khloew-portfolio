@@ -1,6 +1,5 @@
 ---
-import Thumb from './Thumb.astro';
-import { titleFor } from '../lib/projects.js';
+import { titleFor, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
 import { UI } from '../i18n/ui.js';
 const { groups, lang, hidden = false, name } = Astro.props;
@@ -9,34 +8,35 @@ const themeLabel = (value) => t.themes[value] || value;
 ---
 <div class="group-set" data-group={name} hidden={hidden}>
   {groups.map((g) => (
-    <section class="group" id={g.id}>
+    <section class="group side" id={g.id}>
       <h2>{g.title}</h2>
+      <div class="group-items">
       {g.items.map((p) => {
         const ti = titleFor(p, lang);
         const href = projectLink(p, lang);
         return (
           <article class="feature">
-            {href
-              ? <a class="feature-img" href={href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></a>
-              : <div class="feature-img" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></div>}
-            <div class="feature-body">
+            <div class="feature-head">
               <h3>
                 {href
                   ? <a href={href} target="_blank" rel="noopener noreferrer" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></a>
                   : <span lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>}
               </h3>
+              {href && <p><a class="more" href={href} target="_blank" rel="noopener noreferrer">{t.openOther}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></a></p>}
+            </div>
+            <div class="feature-body">
               <dl class="facts">
                 {p.themes.length > 0 && (<><dt>{t.theme}</dt><dd>{p.themes.map(themeLabel).join(', ')}</dd></>)}
                 {p.affiliation && (<><dt>{t.affiliation}</dt><dd>{p.affiliation}</dd></>)}
                 {p.year && (<><dt>{t.year}</dt><dd>{p.year}</dd></>)}
-                {p.role && (<><dt>{t.role}</dt><dd>{p.role}</dd></>)}
+                {p.role && (<><dt>{t.role}</dt><dd>{roleFor(p, lang)}</dd></>)}
               </dl>
               {p.impacts && (<div class="impact"><h4>{t.impacts}</h4><p>{p.impacts}</p></div>)}
-              {href && <p><a class="more" href={href} target="_blank" rel="noopener noreferrer">{t.openOther}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></a></p>}
             </div>
           </article>
         );
       })}
+      </div>
     </section>
   ))}
 </div>

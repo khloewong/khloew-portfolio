@@ -7,6 +7,7 @@ import { areas } from './categories.js';
 import { UI } from '../i18n/ui.js';
 
 const split = (v) => (v || '').split(';').map((s) => s.trim()).filter(Boolean);
+const splitThemes = (v) => (v || '').split(/[;,]/).map((s) => s.trim()).filter(Boolean);
 const hasCJK = (s) => /[\u3400-\u9fff]/.test(s || '');
 const imagePath = (file) => {
   if (!file) return '';
@@ -31,6 +32,7 @@ export function loadProjects() {
       const name = g(r, 'Project name');
       const year = parseInt(g(r, 'Year'), 10) || null;
       const thumb = g(r, 'Thumbnail file');
+      const best = g(r, 'Best work') || g(r, 'Featured'); // "Featured" is the old column name
       return {
         id: g(r, 'ID'),
         slug: g(r, 'Slug'),
@@ -43,7 +45,7 @@ export function loadProjects() {
         areaSlug: area ? area.slug : '',
         format: fmt ? fmt.value : '',
         formatSlug: fmt ? fmt.slug : 'other',
-        themes: split(r['Themes (; separated)']),
+        themes: splitThemes(r['Themes (; separated)']),
         languages: split(r['Language']),
         year,
         affiliation: g(r, 'Affiliation'),
@@ -55,7 +57,7 @@ export function loadProjects() {
         video: g(r, 'Video embed URL'),
         thumb: imagePath(thumb),
         gallery: split(r['Gallery images (; separated)']).map(imagePath).filter(Boolean),
-        featured: g(r, 'Featured').toLowerCase() === 'yes',
+        featured: parseInt(best, 10) || (/^(yes|y|x|✓|✔)$/i.test(best) ? 999 : 0),
         impacts: g(r, 'Key impacts'),
         credits: g(r, 'Credits and recognition'),
         status: g(r, 'Status'),
@@ -71,6 +73,12 @@ export function titleFor(p, lang) {
   return { text: p.name, original: '', lang: p.nameLang };
 }
 
+// Home page selection: rows marked in the Best work column. Numbers set the order; "Yes" goes after them, newest first.
+export const featuredProjects = (projects) => projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
+
+// Role in the visitor's language. Roles without a translation in ui.js stay as typed.
+export const roleFor = (p, lang) => UI[lang].roles[p.role] || p.role;
+
 export const label = (obj, lang) => obj[lang] || obj.en;
 
 // Groupings used by the area pages. Empty groups are dropped unless showEmptySections is true.
@@ -85,6 +93,17 @@ export function groupByFormat(area, projects, lang) {
 export function groupByYear(projects, lang) {
   const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => (b || 0) - (a || 0));
   return years.map((y) => ({ id: `y${y || 'none'}`, title: y ? String(y) : UI[lang].undated, items: projects.filter((p) => p.year === y) }));
+}
+
+// A project with several themes appears under each of them. Biggest theme first, "Other" last.
+export function groupByTheme(projects, lang) {
+  const names = [...new Set(projects.flatMap((p) => p.themes))];
+  const groups = names.map((n) => ({
+    id: `theme-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, title: UI[lang].themes[n] || n, items: projects.filter((p) => p.themes.includes(n)),
+  })).sort((a, b) => b.items.length - a.items.length || a.title.localeCompare(b.title));
+  const rest = projects.filter((p) => !p.themes.length);
+  if (rest.length) groups.push({ id: 'theme-other', title: UI[lang].other, items: rest });
+  return groups;
 }
 
 export function groupByLanguage(projects, lang) {

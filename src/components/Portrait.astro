@@ -1,0 +1,20 @@
+---
+// The home page portrait: an uneven, hand-cut shape with doodle lines around it.
+const { src, alt } = Astro.props;
+---
+<svg class="portrait-art" viewBox="0 0 420 410" role="img" aria-label={alt}>
+  <defs>
+    <clipPath id="cut">
+      <path d="M196 38 C 284 4 380 66 388 168 C 396 270 322 366 236 360 C 150 354 66 338 54 232 C 44 138 116 66 196 38 Z" />
+    </clipPath>
+  </defs>
+  <image href={src} x="32" y="10" width="370" height="370" clip-path="url(#cut)" />
+  <g class="doodle">
+    <path class="thin" d="M214 30 C 306 34 366 108 364 200 C 362 300 270 392 172 382 C 78 372 26 296 38 200 C 50 104 126 26 214 30 Z" />
+    <path d="M352 28 q 1 11 0 23 M341 40 q 11 -1 23 0" />
+    <path d="M381 53 q 1 9 0 18 M372 62 q 9 -1 18 0" />
+    <path d="M377 10 q 1 7 0 14 M370 17 q 7 -1 14 0" />
+    <path d="M14 316 q 5 -13 13 -25 M31 321 q 5 -13 13 -25 M48 326 q 5 -13 13 -25 M65 331 q 5 -13 13 -25" />
+    <path d="M318 384 q 8 -13 16 0 t 16 0 t 16 0 t 16 0" />
+  </g>
+</svg>

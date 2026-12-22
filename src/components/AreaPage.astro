@@ -5,7 +5,7 @@ import FeatureGroups from './FeatureGroups.astro';
 import GalleryGroups from './GalleryGroups.astro';
 import { UI } from '../i18n/ui.js';
 import RowGroups from './RowGroups.astro';
-import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, label } from '../lib/projects.js';
+import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, groupByTheme, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
 import { areas } from '../lib/categories.js';
 
@@ -20,6 +20,7 @@ const next = areas[at + 1];
 const areaTitle = label(area.label, lang);
 const modes = [
   { key: 'format', label: t.byFormat, groups: fmtGroups },
+  ...(area.layout === 'articles' ? [{ key: 'theme', label: t.byTheme, groups: groupByTheme(projects, lang) }] : []),
   { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
   ...(area.layout === 'opinion' || area.layout === 'research'
     ? [{ key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) }]
@@ -45,8 +46,8 @@ const modes = [
         </div>
         {modes.map((m, i) => area.layout === 'media'
           ? <Groups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />
-          : area.layout === 'opinion'
-            ? <RowGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} jump={m.key === 'format'} />
+          : area.layout === 'opinion' || area.layout === 'articles'
+            ? <RowGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} jump={m.key === 'format' || m.key === 'theme'} articles={area.layout === 'articles'} />
             : area.layout === 'research'
               ? <FeatureGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />
               : <GalleryGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />)}
@@ -68,13 +69,13 @@ const modes = [
 
     <nav class="pager" aria-label={t.moreWork}>
       {prev && (
-        <a class="pager-prev" href={route(lang, `work/${prev.slug}/`)}>
+        <a class={`pager-prev area-${at}`} href={route(lang, `work/${prev.slug}/`)}>
           <span class="meta"><span class="arrow-back" aria-hidden="true">←</span> {t.prevArea}</span>
           <span class="title">{label(prev.label, lang)}</span>
         </a>
       )}
       {next && (
-        <a class="pager-next" href={route(lang, `work/${next.slug}/`)}>
+        <a class={`pager-next area-${at + 2}`} href={route(lang, `work/${next.slug}/`)}>
           <span class="meta">{t.nextArea} <span class="arrow-next" aria-hidden="true">→</span></span>
           <span class="title">{label(next.label, lang)}</span>
         </a>

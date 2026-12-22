@@ -1,5 +1,5 @@
 ---
-// Renders groups of cards (used by the Journalism page).
+// Renders groups of cards (used by Video Production and Visual Storytelling).
 import Card from './Card.astro';
 const { groups, lang, hidden = false, name } = Astro.props;
 ---
@@ -7,7 +7,7 @@ const { groups, lang, hidden = false, name } = Astro.props;
   {groups.map((g) => (
     <section class="group" id={g.id} aria-labelledby={`${name}-${g.id}`}>
       <h2 id={`${name}-${g.id}`}>{g.title}</h2>
-      <ul class="cards">{g.items.map((p) => <Card p={p} lang={lang} />)}</ul>
+      <ul class="cards large">{g.items.map((p) => <Card p={p} lang={lang} ratio="16 / 9" />)}</ul>
     </section>
   ))}
 </div>

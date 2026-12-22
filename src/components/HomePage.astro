@@ -6,35 +6,84 @@ import path from 'node:path';
 import { areas } from '../lib/categories.js';
 import { UI } from '../i18n/ui.js';
 import { route, url } from '../lib/url.js';
-import * as En from '../content/about.en.md';
-import * as Zh from '../content/about.zh.md';
+import Thumb from './Thumb.astro';
+import { loadProjects, featuredProjects, areaByName, titleFor, roleFor, label } from '../lib/projects.js';
+import { projectLink } from '../lib/project-links.js';
+import * as IntroEn from '../content/intro.en.md';
+import * as IntroZh from '../content/intro.zh.md';
+import Portrait from './Portrait.astro';
 const { lang } = Astro.props;
 const t = UI[lang];
-const Bio = lang === 'zh' ? Zh.Content : En.Content;
+const Intro = lang === 'zh' ? IntroZh.Content : IntroEn.Content;
+const selected = featuredProjects(loadProjects());
+// Row 1: the first three picks, large. Row 2: smaller picks with a picture. Row 3: picks without one.
+const rest = selected.slice(3);
+const tiers = [
+  { name: 'key', items: selected.slice(0, 3) },
+  { name: 'more', items: rest.filter((p) => p.thumb) },
+  { name: 'text', items: rest.filter((p) => !p.thumb) },
+].filter((g) => g.items.length);
+// Each area has its own colour, set by its position in the menu (see AREA COLOURS in global.css).
+// Format name under the area name, without any note in brackets.
+const formatOf = (p) => {
+  const f = areaByName(p.areaName).formats.find((x) => x.value === p.format);
+  return f ? (f[lang] || f.en).replace(/\s*[(（].*$/, '') : '';
+};
+const areaNo = (name) => areas.findIndex((a) => a.name === name) + 1;
 const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'public', 'images', cfg.portrait));
 ---
 <Base lang={lang} current="home" path="">
   <div class="wrap">
     <section class="intro">
       <div class="intro-text">
-        <h1>{cfg.siteTitle[lang]}</h1>
-        <p class="tagline">{cfg.tagline[lang]}</p>
-        <div class="bio"><Bio /></div>
+        <h1><span class="hello">{t.hello}{lang === 'zh' ? '' : ' '}{cfg.siteTitle[lang]}</span><span class="sr-only">. </span><span class="headline">{cfg.headline[lang].split(/(?<=[/／])\s*/).map((part) => <span>{part} </span>)}</span></h1>
+        <div class="bio short"><Intro /></div>
+        <p class="hero-actions"><a class="btn" href={route(lang, 'about/')}>{t.readBio}</a></p>
       </div>
       <figure class="portrait">
         {hasPortrait
-          ? <img src={url(`images/${cfg.portrait}`)} alt={cfg.portraitAlt[lang]} decoding="async" />
+          ? <Portrait src={url(`images/${cfg.portrait}`)} alt={cfg.portraitAlt[lang]} />
           : <div class="portrait-ph"><span>{t.portraitHint}</span></div>}
       </figure>
     </section>
 
-    <section class="areas" id="work" aria-label={t.work}>
-      {areas.map((a) => (
-        <div class="area">
-          <h2><a href={route(lang, `work/${a.slug}/`)}>{a.label[lang] || a.label.en}</a></h2>
+    {selected.length > 0 && (
+      <section class="selected" id="selected" aria-labelledby="selected-title">
+        <h2 class="section-word" id="selected-title">{t.selected}</h2>
+        {tiers.map((tier) => (
+          <ul class={`picks picks-${tier.name}`}>
+            {tier.items.map((p) => {
+              const ti = titleFor(p, lang);
+              const href = projectLink(p, lang);
+              const Tag = href ? 'a' : 'div';
+              const attrs = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
+              return (
+                <li class={`pick card area-${areaNo(p.areaName)}${p.thumb ? '' : ' no-img'}`}>
+                  <Tag class="card-content" {...attrs}>
+                    <span class="kicker"><span class="area-tag">{label(areaByName(p.areaName).label, lang)}</span>{formatOf(p) && <span class="kicker-format">{formatOf(p)}</span>}</span>
+                    {p.thumb && <Thumb p={p} ratio="16 / 9" label={p.format} />}
+                    <span class="pick-text">
+                      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}{href && <><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></>}</span>
+                      <span class="role">{[roleFor(p, lang), p.affiliation, p.year].filter(Boolean).join('  ·  ')}</span>
+                      {tier.name === 'key' && p.credits && <span class="credit" lang="en">{p.credits}</span>}
+                    </span>
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </section>
+    )}
+
+    <h2 class="section-word second" id="work">{t.allAreas}</h2>
+    <section class="areas" aria-label={t.work}>
+      {areas.map((a, i) => (
+        <div class={`area area-${i + 1}`}>
+          <h3><a href={route(lang, `work/${a.slug}/`)}>{a.label[lang] || a.label.en}</a></h3>
           <ul>
             {a.formats.map((f) => (
-              <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' ? '?group=format' : ''}#${f.slug}`)}>{f[lang] || f.en}</a></li>
+              <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' || a.layout === 'articles' ? '?group=format' : ''}#${f.slug}`)}>{f[lang] || f.en}</a></li>
             ))}
           </ul>
         </div>

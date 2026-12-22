@@ -1,11 +1,12 @@
 ---
-// Renders groups of rows with small thumbnails (used by the Opinion page).
+// Renders groups of rows with small thumbnails (used by Public Sharing and Articles & Features).
 import Thumb from './Thumb.astro';
-import { titleFor } from '../lib/projects.js';
+import { titleFor, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
 import { UI } from '../i18n/ui.js';
-const { groups, lang, hidden = false, name, jump = false } = Astro.props;
+const { groups, lang, hidden = false, name, jump = false, articles = false } = Astro.props;
 const t = UI[lang];
+const summary = (p) => (articles ? (lang === 'zh' ? p.descriptionAlt : p.description) : '');
 ---
 <div class="group-set" data-group={name} hidden={hidden}>
   {jump && groups.length > 1 && (
@@ -14,13 +15,14 @@ const t = UI[lang];
     </nav>
   )}
   {groups.map((g) => (
-    <section class="group" id={g.id}>
+    <section class="group side" id={g.id}>
       <h2>{g.title}</h2>
+      <div class="group-items">
       {g.items.length === 0 && <p class="empty">{t.emptyArea}</p>}
-      <ul class="rows">
+      <ul class={`rows${articles ? ' articles' : ''}`}>
         {g.items.map((p) => {
           const ti = titleFor(p, lang);
-          const meta = name === 'outlet' ? [p.year] : [p.affiliation, p.year];
+          const meta = name === 'outlet' ? [roleFor(p, lang), p.year] : [roleFor(p, lang), p.affiliation, p.year];
           const href = projectLink(p, lang);
           return (
             <li class={`row${p.thumb ? ' has-img' : ''}`}>
@@ -30,6 +32,7 @@ const t = UI[lang];
                   <span class="row-text">
                     <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span>
                     <span class="meta">{meta.filter(Boolean).join('  ·  ')}</span>
+                    {summary(p) && <span class="summary">{summary(p)}</span>}
                   </span>
                 </a>
               ) : (
@@ -38,6 +41,7 @@ const t = UI[lang];
                   <span class="row-text">
                     <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>
                     <span class="meta">{meta.filter(Boolean).join('  ·  ')}</span>
+                    {summary(p) && <span class="summary">{summary(p)}</span>}
                   </span>
                 </div>
               )}
@@ -45,6 +49,7 @@ const t = UI[lang];
           );
         })}
       </ul>
+      </div>
     </section>
   ))}
 </div>

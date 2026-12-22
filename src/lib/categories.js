@@ -4,8 +4,8 @@ import path from 'node:path';
 import { parse } from 'csv-parse/sync';
 
 const LAYOUTS = {
-  'grouped thumbnails': 'media', 'large feature blocks': 'research', 'list with thumbnails': 'opinion', 'image gallery': 'gallery',
-  media: 'media', research: 'research', opinion: 'opinion', gallery: 'gallery',
+  'grouped thumbnails': 'media', 'large feature blocks': 'research', 'list with thumbnails': 'opinion', 'image gallery': 'gallery', 'article list': 'articles',
+  media: 'media', research: 'research', opinion: 'opinion', gallery: 'gallery', articles: 'articles',
 };
 const slugify = (s) => s.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import cfg from '../../site.config.mjs';
+import { UI } from '../i18n/ui.js';
+import { route } from '../lib/url.js';
+import * as En from '../content/about.en.md';
+import * as Zh from '../content/about.zh.md';
+const { lang } = Astro.props;
+const t = UI[lang];
+const Bio = lang === 'zh' ? Zh.Content : En.Content;
+---
+<Base title={t.biography} lang={lang} current="about" path="about/">
+  <div class="wrap">
+    <header class="area-head">
+      <p class="crumb"><a href={route(lang, '')}><span class="arrow-back" aria-hidden="true">←</span> {t.backHome}</a></p>
+      <h1>{t.biography}</h1>
+    </header>
+    <div class="bio timeline"><Bio /></div>
+    <section class="contact" id="contact">
+      <h2 class="section-word second">{t.contactTitle}</h2>
+      <div class="contact-body">
+        <p>{t.contactText}</p>
+        <ul>
+          <li><a href={`mailto:${cfg.email}`}>{cfg.email}</a></li>
+          <li><a href={cfg.linkedin}>LinkedIn</a></li>
+          <li><a href={cfg.instagram}>Instagram</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>

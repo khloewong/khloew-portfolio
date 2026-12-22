@@ -19,9 +19,11 @@ export default {
   showEmptySections: false,
 
   siteTitle: { en: 'Wong Kai Hui (Khloe)', zh: '黃凱薈' },
+  // The big title on the home page.
+  headline: { en: 'Journalist / Researcher', zh: '記者／研究者' },
   tagline: {
-    en: 'Wong Kai Hui (Khloe), a journalist, editor, producer and researcher.',
-    zh: '黃凱薈──記者、編輯、製作人及研究者。',
+    en: 'Journalist, editor, producer and researcher',
+    zh: '記者、編輯、製作人及研究者',
   },
   email: 'kaihui1015@gmail.com',
   linkedin: 'https://www.linkedin.com/in/wongkaihui/',

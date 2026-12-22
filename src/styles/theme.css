@@ -1,0 +1,474 @@
+/* ============================================================
+   THEME (Dec 2026): page colours, big type and layout.
+   Loaded after global.css, so anything here wins.
+   ============================================================ */
+
+/* PAGE COLOURS. One near-white background (--bg) for every page. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/poppins-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  /* Titles in round, friendly Poppins; everything else stays Bespoke Sans */
+  --title-font: 'Poppins', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --bg: #fffefb;
+  --ink: #1d2740;
+  --muted: #535c70;
+  --line: rgb(29 39 64 / .16);
+  --tint: rgb(29 39 64 / .07);
+  --focus: #1d2740;
+}
+
+.page-home {
+  --word: #bd7a1e;
+}
+
+/* TITLE COLOURS: the big title on each area page, in menu order */
+.area-1 { --word: #a0665e; } /* Articles & Features */
+.area-2 { --word: #58788f; } /* Video Production */
+.area-3 { --word: #647b59; } /* Visual Storytelling */
+.area-4 { --word: #7f6b94; } /* Research & Analytics */
+.area-5 { --word: #907237; } /* Public Sharing */
+
+/* ---------- Header: one line on computers ---------- */
+@media (min-width: 1240px) {
+  .site-header {
+    top: 0;
+    padding-block: 1.5rem;
+  }
+
+  .site-header .wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 2.5rem;
+  }
+
+  .bar {
+    display: contents;
+  }
+
+  .area-nav {
+    order: 1;
+    flex: 1;
+    justify-content: center;
+    gap: .4rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .lang {
+    order: 2;
+  }
+}
+
+.site-footer {
+  border-top: 0;
+}
+
+/* ---------- Big section words ---------- */
+.section-word,
+.area-head h1 {
+  color: var(--word);
+  font-family: var(--title-font);
+  font-size: clamp(2.7rem, 8vw, 5.75rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  word-spacing: .08em;
+  line-height: 1;
+}
+
+.section-word {
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  scroll-margin-top: 6rem;
+}
+
+.section-word.second {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
+:lang(en) > body .section-word,
+:lang(en) > body .area-head h1 {
+  text-transform: lowercase;
+}
+
+:lang(zh-Hant) .section-word,
+:lang(zh-Hant) .area-head h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  letter-spacing: 0;
+}
+
+.selected,
+.areas,
+.contact {
+  margin: 0;
+}
+
+.selected,
+.contact {
+  padding-top: clamp(4rem, 9vw, 8rem);
+  scroll-margin-top: 0;
+}
+
+.selected + .section-word {
+  margin-top: clamp(5rem, 11vw, 9rem);
+}
+
+/* ---------- Home: introduction ---------- */
+.intro {
+  padding-block: clamp(2rem, 5vw, 4.5rem) 0;
+}
+
+.intro h1 {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+
+.hello {
+  display: block;
+  font-family: var(--title-font);
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.headline {
+  display: block;
+  margin-top: .75rem;
+  font-family: var(--title-font);
+  font-size: clamp(2.75rem, 7.2vw, 5.4rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.08;
+}
+
+.headline span {
+  display: block;
+  line-height: inherit;
+}
+
+:lang(zh-Hant) .headline {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.bio.short {
+  max-width: 36rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2.25rem;
+}
+
+/* Outlined button with its colour block set slightly off */
+.btn {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  padding: .75rem 1.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: .3rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: .3rem;
+  background: #f3dc6b;
+  translate: .4rem .4rem;
+  transition: translate var(--speed) var(--ease);
+}
+
+/* Portrait: hand-cut shape and doodles (drawn in Portrait.astro) */
+.portrait {
+  width: 100%;
+  max-width: 28rem;
+  justify-self: end;
+}
+
+.portrait-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.doodle {
+  fill: none;
+  stroke: #4a3d0c;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.doodle .thin {
+  stroke-width: 1.5;
+}
+
+@media (min-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .portrait {
+    max-width: 17rem;
+    justify-self: start;
+  }
+}
+
+/* ---------- Home: selected work ---------- */
+.picks {
+  row-gap: 3.5rem;
+}
+
+.picks-more,
+.picks-text {
+  margin-top: 4.5rem;
+}
+
+.pick .thumb,
+.cards .thumb,
+.rows .thumb {
+  border-radius: .3rem;
+}
+
+.pick.no-img > .card-content {
+  padding-block: 1.25rem .5rem;
+  border-radius: .3rem;
+  background: color-mix(in srgb, var(--area) 28%, white);
+}
+
+.credit {
+  border-left-color: var(--ink);
+}
+
+/* ---------- About page ---------- */
+.timeline {
+  max-width: 44rem;
+}
+
+.timeline h3 {
+  position: relative;
+  font-family: var(--title-font);
+  margin-bottom: .75rem;
+  font-size: 1.3rem;
+}
+
+.timeline h3::before,
+.group > h2::before {
+  content: '';
+  position: absolute;
+  left: -1.75rem;
+  top: .32em;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.timeline p {
+  margin-bottom: 3.25rem;
+}
+
+.timeline p:last-child {
+  margin-bottom: 0;
+}
+
+.timeline,
+.contact-body {
+  margin-left: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .timeline,
+  .contact-body {
+    margin-left: 25%;
+  }
+}
+
+/* ---------- About page: contact ---------- */
+.contact-body {
+  max-width: 44rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.contact-body ul {
+  display: grid;
+  gap: .5rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+}
+
+.contact-body a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) {
+  .contact-body {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Area pages ---------- */
+.area-head {
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.crumb {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.area-head .lede {
+  margin-top: 1.75rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  color: var(--ink);
+}
+
+.groupbar {
+  margin-bottom: 2rem;
+}
+
+.groupbar button {
+  margin-right: .25rem;
+  padding: .35rem .85rem;
+  border: 1.5px solid transparent;
+  border-radius: .3rem;
+  background-image: none;
+}
+
+.groupbar button[aria-pressed='true'] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.jump {
+  margin-bottom: 3.5rem;
+}
+
+.group > h2 {
+  position: relative;
+  margin-left: 1.75rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-family: var(--title-font);
+  font-size: 1.35rem;
+}
+
+.group-set[data-group] > .group + .group {
+  margin-top: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.row:first-child > * {
+  padding-top: 0;
+}
+
+.row:last-child > * {
+  border-bottom: 0;
+}
+
+.feature:first-child {
+  margin-top: 0;
+}
+
+/* Lists: the heading stays beside its items while you scroll */
+@media (min-width: 1000px) {
+  .group.side {
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .group.side > h2 {
+    position: sticky;
+    top: 6rem;
+    padding-right: 2rem;
+    margin-bottom: 0;
+  }
+
+  .group.side .feature {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* Two staggered columns for video and visual work */
+.cards.large {
+  gap: 4.5rem 3.5rem;
+}
+
+@media (min-width: 1000px) {
+  .cards.large:has(.card:nth-child(2)) {
+    padding-bottom: 5rem;
+  }
+
+  .cards.large .card:nth-child(even) {
+    translate: 0 5rem;
+  }
+}
+
+.cards.large .title {
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+/* Previous and next: outlined blocks, title in the colour of the area they open */
+.pager {
+  gap: 1.25rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pager a {
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+}
+
+.pager .title {
+  color: var(--word);
+}
+
+.pager .meta {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn:hover::before {
+    translate: 0 0;
+  }
+
+  .contact-body a:hover {
+    text-decoration-thickness: .14em;
+  }
+
+  .groupbar button:hover {
+    border-color: var(--line);
+  }
+
+  .groupbar button[aria-pressed='true']:hover {
+    border-color: var(--ink);
+  }
+}
