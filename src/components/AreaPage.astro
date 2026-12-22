@@ -7,11 +7,16 @@ import { UI } from '../i18n/ui.js';
 import RowGroups from './RowGroups.astro';
 import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
+import { areas } from '../lib/categories.js';
 
 const { area, lang } = Astro.props;
 const t = UI[lang];
 const projects = loadProjects().filter((p) => p.areaName === area.name);
 const fmtGroups = groupByFormat(area, projects, lang);
+// Neighbouring areas, in the same order as the menu.
+const at = areas.findIndex((a) => a.slug === area.slug);
+const prev = areas[at - 1];
+const next = areas[at + 1];
 const areaTitle = label(area.label, lang);
 const modes = [
   { key: 'format', label: t.byFormat, groups: fmtGroups },
@@ -25,7 +30,7 @@ const modes = [
 <Base title={areaTitle} lang={lang} current={area.slug} path={`work/${area.slug}/`}>
   <div class="wrap">
     <header class="area-head">
-      <p class="crumb"><a href={route(lang, '')}>{t.home}</a></p>
+      <p class="crumb"><a href={route(lang, '')}><span class="arrow-back" aria-hidden="true">←</span> {t.backHome}</a></p>
       <h1>{areaTitle}</h1>
       <p class="lede">{label(area.blurb, lang)}</p>
     </header>
@@ -60,6 +65,25 @@ const modes = [
         </script>
       </>
     )}
+
+    <nav class="pager" aria-label={t.moreWork}>
+      {prev && (
+        <a class="pager-prev" href={route(lang, `work/${prev.slug}/`)}>
+          <span class="meta"><span class="arrow-back" aria-hidden="true">←</span> {t.prevArea}</span>
+          <span class="title">{label(prev.label, lang)}</span>
+        </a>
+      )}
+      {next && (
+        <a class="pager-next" href={route(lang, `work/${next.slug}/`)}>
+          <span class="meta">{t.nextArea} <span class="arrow-next" aria-hidden="true">→</span></span>
+          <span class="title">{label(next.label, lang)}</span>
+        </a>
+      )}
+    </nav>
+    <p class="page-end">
+      <a href={route(lang, '')}><span class="arrow-back" aria-hidden="true">←</span> {t.backHome}</a>
+      <a href="#top"><span class="arrow-up" aria-hidden="true">↑</span> {t.backToTop}</a>
+    </p>
 
   </div>
 </Base>

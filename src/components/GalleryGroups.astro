@@ -2,7 +2,9 @@
 import Thumb from './Thumb.astro';
 import { titleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
+import { UI } from '../i18n/ui.js';
 const { groups, lang, hidden = false, name } = Astro.props;
+const t = UI[lang];
 ---
 <div class="group-set" data-group={name} hidden={hidden}>
   {groups.map((g) => (
@@ -17,7 +19,7 @@ const { groups, lang, hidden = false, name } = Astro.props;
               {href ? (
                 <a href={href} target="_blank" rel="noopener noreferrer">
                   <Thumb p={p} ratio="auto" label={p.format} />
-                  <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span><span class="meta">{p.year}</span></span>
+                  <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span><span class="meta">{p.year}</span></span>
                 </a>
               ) : (
                 <div class="tile-content">

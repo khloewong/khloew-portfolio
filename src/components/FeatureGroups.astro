@@ -22,7 +22,7 @@ const themeLabel = (value) => t.themes[value] || value;
             <div class="feature-body">
               <h3>
                 {href
-                  ? <a href={href} target="_blank" rel="noopener noreferrer" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</a>
+                  ? <a href={href} target="_blank" rel="noopener noreferrer" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></a>
                   : <span lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>}
               </h3>
               <dl class="facts">
@@ -32,7 +32,7 @@ const themeLabel = (value) => t.themes[value] || value;
                 {p.role && (<><dt>{t.role}</dt><dd>{p.role}</dd></>)}
               </dl>
               {p.impacts && (<div class="impact"><h4>{t.impacts}</h4><p>{p.impacts}</p></div>)}
-              {href && <p><a class="more" href={href} target="_blank" rel="noopener noreferrer">{t.openOther}</a></p>}
+              {href && <p><a class="more" href={href} target="_blank" rel="noopener noreferrer">{t.openOther}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></a></p>}
             </div>
           </article>
         );

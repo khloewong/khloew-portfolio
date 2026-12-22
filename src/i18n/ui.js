@@ -11,6 +11,7 @@ export const UI = {
     groupBy: 'Group by', byFormat: 'Format', byYear: 'Year', byOutlet: 'Outlet', byLanguage: 'Language',
     emptyArea: 'Projects will appear here soon.', notFound: 'Page not found',
     notFoundText: 'This address does not exist on the site.', backHome: 'Back to the home page',
+    prevArea: 'Previous', nextArea: 'Next', moreWork: 'More work', backToTop: 'Back to top', newTab: 'opens in a new tab',
     contact: 'Contact', email: 'Email', elsewhere: 'Elsewhere', projectsCount: (n) => (n === 1 ? '1 project' : `${n} projects`),
     languages: { English: 'English', Chinese: 'Chinese', Malay: 'Malay' },
     themes: {},
@@ -26,6 +27,7 @@ export const UI = {
     groupBy: '分類方式', byFormat: '形式', byYear: '年份', byOutlet: '媒體', byLanguage: '語言',
     emptyArea: '作品即將上線。', notFound: '找不到頁面',
     notFoundText: '本站沒有這個網址。', backHome: '回到首頁',
+    prevArea: '上一頁', nextArea: '下一頁', moreWork: '更多作品', backToTop: '回到頁首', newTab: '在新分頁開啟',
     contact: '聯絡', email: '電郵', elsewhere: '其他連結', projectsCount: (n) => `${n} 項作品`,
     languages: { English: '英文', Chinese: '中文', Malay: '馬來文' },
     themes: {

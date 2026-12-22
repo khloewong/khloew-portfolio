@@ -2,7 +2,9 @@
 import Thumb from './Thumb.astro';
 import { titleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
+import { UI } from '../i18n/ui.js';
 const { p, lang, ratio = '3 / 2', label = '' } = Astro.props;
+const t = UI[lang];
 const ti = titleFor(p, lang);
 const meta = [p.year, p.affiliation].filter(Boolean).join('  ·  ');
 const href = projectLink(p, lang);
@@ -12,7 +14,7 @@ const href = projectLink(p, lang);
     <a href={href} target="_blank" rel="noopener noreferrer">
       <Thumb p={p} ratio={ratio} label={label || p.format} />
       <span class="meta">{meta}</span>
-      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>
+      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span>
     </a>
   ) : (
     <div class="card-content">

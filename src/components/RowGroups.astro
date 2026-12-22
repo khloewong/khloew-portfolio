@@ -28,7 +28,7 @@ const t = UI[lang];
                 <a href={href} target="_blank" rel="noopener noreferrer">
                   {p.thumb && <Thumb p={p} ratio="4 / 3" />}
                   <span class="row-text">
-                    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>
+                    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span>
                     <span class="meta">{meta.filter(Boolean).join('  ·  ')}</span>
                   </span>
                 </a>

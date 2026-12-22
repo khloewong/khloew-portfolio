@@ -20,7 +20,7 @@ const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" hreflang={other === 'zh' ? 'zh-Hant' : 'en'} href={route(other, path)} />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="wrap">
@@ -28,7 +28,8 @@ const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
           <a class="site-name" href={route(lang, '')} aria-current={current === 'home' ? 'page' : undefined}>{siteTitle}</a>
           <a class="lang" href={route(other, path)} hreflang={other === 'zh' ? 'zh-Hant' : 'en'} lang={other === 'zh' ? 'zh-Hant' : 'en'}>{t.switchTo}</a>
         </div>
-        <nav class="area-nav" aria-label="Work">
+        <nav class="area-nav" aria-label={t.work}>
+          <a href={route(lang, '')} aria-current={current === 'home' ? 'page' : undefined}>{t.home}</a>
           {areas.map((a) => (
             <a href={route(lang, `work/${a.slug}/`)} aria-current={current === a.slug ? 'page' : undefined}>{a.label[lang] || a.label.en}</a>
           ))}
@@ -46,5 +47,11 @@ const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
         </span>
       </div>
     </footer>
+    <script>
+      // On phones the menu is one swipeable line: bring the current page into view.
+      const nav = document.querySelector('.area-nav');
+      const here = nav?.querySelector('[aria-current="page"]');
+      if (nav && here) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
+    </script>
   </body>
 </html>
