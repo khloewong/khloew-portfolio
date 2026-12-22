@@ -71,13 +71,13 @@ const modes = [
       {prev && (
         <a class={`pager-prev area-${at}`} href={route(lang, `work/${prev.slug}/`)}>
           <span class="meta"><span class="arrow-back" aria-hidden="true">←</span> {t.prevArea}</span>
-          <span class="title">{label(prev.label, lang)}</span>
+          <span class="title"><span class="u">{label(prev.label, lang)}</span></span>
         </a>
       )}
       {next && (
         <a class={`pager-next area-${at + 2}`} href={route(lang, `work/${next.slug}/`)}>
           <span class="meta">{t.nextArea} <span class="arrow-next" aria-hidden="true">→</span></span>
-          <span class="title">{label(next.label, lang)}</span>
+          <span class="title"><span class="u">{label(next.label, lang)}</span></span>
         </a>
       )}
     </nav>

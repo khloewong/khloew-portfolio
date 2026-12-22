@@ -30,7 +30,7 @@ const summary = (p) => (articles ? (lang === 'zh' ? p.descriptionAlt : p.descrip
                 <a href={href} target="_blank" rel="noopener noreferrer">
                   {p.thumb && <Thumb p={p} ratio="4 / 3" />}
                   <span class="row-text">
-                    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}<span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span>
+                    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}><span class="u">{ti.text}</span><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span>
                     <span class="meta">{meta.filter(Boolean).join('  ·  ')}</span>
                     {summary(p) && <span class="summary">{summary(p)}</span>}
                   </span>
@@ -39,7 +39,7 @@ const summary = (p) => (articles ? (lang === 'zh' ? p.descriptionAlt : p.descrip
                 <div class="row-content">
                   {p.thumb && <Thumb p={p} ratio="4 / 3" />}
                   <span class="row-text">
-                    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>
+                    <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}><span class="u">{ti.text}</span></span>
                     <span class="meta">{meta.filter(Boolean).join('  ·  ')}</span>
                     {summary(p) && <span class="summary">{summary(p)}</span>}
                   </span>

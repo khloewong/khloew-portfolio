@@ -854,15 +854,10 @@ h4 {
 .crumb a,
 .page-end a,
 .jump a,
-.area li a,
 .area h3 a,
 .area-nav a,
 .groupbar button,
-.card a .title,
-.row a .title,
-.tile a .title,
-.feature h3 a,
-.pager .title {
+a .u {
   text-decoration: none !important;
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -871,11 +866,27 @@ h4 {
   transition: background-size var(--speed) var(--ease), color var(--speed) var(--ease);
 }
 
-/* Titles hug their text, so the underline follows each line */
+/* Titles: the underline is drawn on the inner .u span, which must stay inline.
+   That way it follows every line and stops where the words stop (not under the arrow). */
+.area li a,
+.card a .title,
+.row a .title,
+.tile a .title,
+.feature h3 a,
+.pager .title {
+  text-decoration: none !important;
+}
+
 .card .title,
 .row .title,
 .pager .title {
   justify-self: start;
+}
+
+/* Keep the title's own line spacing (Chinese text otherwise resets it) */
+.u {
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 /* 2. Links inside sentences are already underlined: the line thickens */
@@ -917,7 +928,7 @@ h4 {
 }
 
 .area li a {
-  transition: background-size var(--speed) var(--ease), color var(--speed) var(--ease), translate var(--speed) var(--ease);
+  transition: color var(--speed) var(--ease), translate var(--speed) var(--ease);
   display: inline-block;
 }
 
@@ -929,15 +940,10 @@ h4 {
   .crumb a:hover,
   .page-end a:hover,
   .jump a:hover,
-  .area li a:hover,
   .area h3 a:hover,
   .area-nav a:hover,
   .groupbar button:hover,
-  .card a:hover .title,
-  .row a:hover .title,
-  .tile a:hover .title,
-  .feature h3 a:hover,
-  .pager a:hover .title {
+  a:hover .u {
     background-size: 100% 1.5px;
   }
 

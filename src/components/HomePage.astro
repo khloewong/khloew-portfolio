@@ -62,7 +62,7 @@ const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'pu
                     <span class="kicker"><span class="area-tag">{label(areaByName(p.areaName).label, lang)}</span>{formatOf(p) && <span class="kicker-format">{formatOf(p)}</span>}</span>
                     {p.thumb && <Thumb p={p} ratio="16 / 9" label={p.format} />}
                     <span class="pick-text">
-                      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}{href && <><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></>}</span>
+                      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}><span class="u">{ti.text}</span>{href && <><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></>}</span>
                       <span class="role">{[roleFor(p, lang), p.affiliation, p.year].filter(Boolean).join('  ·  ')}</span>
                       {tier.name === 'key' && p.credits && <span class="credit" lang="en">{p.credits}</span>}
                     </span>
@@ -82,7 +82,7 @@ const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'pu
           <h3><a href={route(lang, `work/${a.slug}/`)}>{a.label[lang] || a.label.en}</a></h3>
           <ul>
             {a.formats.map((f) => (
-              <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' || a.layout === 'articles' ? '?group=format' : ''}#${f.slug}`)}>{f[lang] || f.en}</a></li>
+              <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' || a.layout === 'articles' ? '?group=format' : ''}#${f.slug}`)}><span class="u">{f[lang] || f.en}</span></a></li>
             ))}
           </ul>
         </div>
