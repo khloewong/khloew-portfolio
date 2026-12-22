@@ -9,7 +9,7 @@ export default {
 
   // Keep false while testing on the free github.io address.
   // Change to true on the day you point khloew.com at GitHub.
-  customDomainLive: false,
+  customDomainLive: true,
   customDomain: 'https://www.khloew.com',
 
   // Draft rows are shown while this is true. Set to false before launch.
