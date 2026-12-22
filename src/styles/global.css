@@ -874,13 +874,8 @@ h4 {
   font-size: max(var(--text-min), 1.15rem * var(--text-scale));
 }
 
-/* Role, outlet and year: never longer than two rows. Anything beyond that ends in "…" */
+/* Role, outlet and year: the size follows the width of the card */
 .picks .role {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
   font-size: max(var(--text-min), clamp(.72rem, .58rem + .9cqi, .8rem) * var(--text-scale));
 }
 
