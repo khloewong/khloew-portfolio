@@ -1,6 +1,6 @@
 Level,Belongs to area,Value (used in Projects tab),URL slug,English label,Chinese label,English description,Chinese description,Page layout
 Area,,Articles & Features,articles-features,Articles & Features,文章與專題,"Investigations, features, explainers, policy analysis, opinion and news.",調查報導、專題報導、解釋性報導、政策分析、專欄及新聞。,Article list
-Area,,Video Production,video-production,Video Production,影片製作,Documentaries and news programmes.,紀錄片與新聞節目。,Grouped thumbnails
+Area,,Video Production,video-production,Video Production,影像製作,Documentaries and news programmes.,紀錄片與新聞節目。,Grouped thumbnails
 Area,,Visual Storytelling,visual-storytelling,Visual Storytelling,視覺敘事,"Interactive, data-driven and visual stories.",互動、數據與視覺敘事作品。,Grouped thumbnails
 Area,,Research & Analytics,research-analytics,Research & Analytics,研究與分析,"Research reports and theses.",研究報告與論文。,Large feature blocks
 Area,,Public Sharing,public-sharing,Public Sharing,公共分享,"Talks, workshops, panels and interviews.",演講、工作坊、論壇與訪談。,List with thumbnails
