@@ -4,7 +4,7 @@ import path from 'node:path';
 import { parse } from 'csv-parse/sync';
 import cfg from '../../site.config.mjs';
 import { areas } from './categories.js';
-import { UI, MEDIUM_ORDER } from '../i18n/ui.js';
+import { UI } from '../i18n/ui.js';
 
 const split = (v) => (v || '').split(';').map((s) => s.trim()).filter(Boolean);
 const hasCJK = (s) => /[\u3400-\u9fff]/.test(s || '');
@@ -19,7 +19,7 @@ export function loadProjects() {
   const g = (r, k) => (r[k] || '').trim();
 
   return records
-    .filter((r) => g(r, 'Project name') && g(r, 'Slug'))
+    .filter((r) => g(r, 'Project name'))
     .map((r) => {
       const area = areaByName(g(r, 'Project area'));
       const fmt = area?.formats.find((f) => f.value === g(r, 'Format')) || null;
@@ -38,7 +38,6 @@ export function loadProjects() {
         areaSlug: area ? area.slug : '',
         format: fmt ? fmt.value : '',
         formatSlug: fmt ? fmt.slug : 'other',
-        medium: g(r, 'Medium'),
         themes: split(r['Themes (; separated)']),
         languages: split(r['Language']),
         year,
@@ -78,15 +77,21 @@ export function groupByFormat(area, projects, lang) {
   if (rest.length) groups.push({ id: 'other', title: UI[lang].other, items: rest });
   return groups.filter((g) => g.items.length || cfg.showEmptySections);
 }
-export function groupByMedium(projects, lang) {
-  const known = MEDIUM_ORDER.map((m) => ({ id: m.toLowerCase(), title: UI[lang].mediumLabels[m], items: projects.filter((p) => p.medium === m) }));
-  const rest = projects.filter((p) => !MEDIUM_ORDER.includes(p.medium));
-  if (rest.length) known.push({ id: 'other', title: UI[lang].other, items: rest });
-  return known.filter((g) => g.items.length);
-}
 export function groupByYear(projects, lang) {
   const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => (b || 0) - (a || 0));
   return years.map((y) => ({ id: `y${y || 'none'}`, title: y ? String(y) : UI[lang].undated, items: projects.filter((p) => p.year === y) }));
+}
+
+export function groupByLanguage(projects, lang) {
+  const languages = Object.keys(UI[lang].languages);
+  const groups = languages.map((language) => ({
+    id: `language-${language.toLowerCase()}`,
+    title: UI[lang].languages[language],
+    items: projects.filter((p) => p.languages.includes(language)),
+  })).filter((group) => group.items.length);
+  const other = projects.filter((p) => !p.languages.some((language) => languages.includes(language)));
+  if (other.length) groups.push({ id: 'language-other', title: UI[lang].other, items: other });
+  return groups;
 }
 
 export function groupByOutlet(projects, lang) {

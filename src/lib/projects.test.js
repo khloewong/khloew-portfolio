@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { areas } from './categories.js';
-import { loadProjects } from './projects.js';
+import { groupByLanguage, loadProjects } from './projects.js';
 
 test('category definitions match the current project areas', () => {
   assert.deepEqual(
@@ -26,4 +26,30 @@ test('reads the current Brief Description CSV header', () => {
   const project = loadProjects().find((item) => item.id === '022');
 
   assert.ok(project.description.startsWith('An investigation into Lynas'));
+});
+
+test('loads every published project, including records without slugs', () => {
+  const projects = loadProjects();
+
+  assert.equal(projects.length, 60);
+  assert.ok(projects.every((project) => project.status === 'Published'));
+  assert.ok(projects.every((project) => project.areaName));
+  assert.ok(projects.some((project) => project.id === '058' && !project.slug));
+});
+
+test('groups bilingual projects under each of their languages', () => {
+  const groups = groupByLanguage([
+    { id: 'bilingual', languages: ['English', 'Chinese'] },
+    { id: 'english-only', languages: ['English'] },
+    { id: 'unspecified', languages: [] },
+  ], 'en');
+
+  assert.deepEqual(
+    groups.map((group) => [group.title, group.items.map((project) => project.id)]),
+    [
+      ['English', ['bilingual', 'english-only']],
+      ['Chinese', ['bilingual']],
+      ['Other', ['unspecified']],
+    ],
+  );
 });

@@ -6,7 +6,7 @@ import Groups from './Groups.astro';
 import cfg from '../../site.config.mjs';
 import { UI } from '../i18n/ui.js';
 import RowGroups from './RowGroups.astro';
-import { loadProjects, groupByFormat, groupByMedium, groupByYear, groupByOutlet, titleFor, label } from '../lib/projects.js';
+import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, titleFor, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
 import { projectLink } from '../lib/project-links.js';
 
@@ -18,14 +18,15 @@ const themeLabel = (v) => t.themes[v] || v;
 const areaTitle = label(area.label, lang);
 const modes = area.layout === 'media'
   ? [
-      { key: 'medium', label: t.byMedium, groups: groupByMedium(projects, lang) },
       { key: 'format', label: t.byFormat, groups: fmtGroups },
       { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
+      { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
     ]
   : [
       { key: 'format', label: t.byFormat, groups: fmtGroups },
       { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
       { key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) },
+      { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
     ];
 ---
 <Base title={areaTitle} lang={lang} current={area.slug} path={`work/${area.slug}/`}>

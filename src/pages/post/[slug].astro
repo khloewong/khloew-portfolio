@@ -4,7 +4,7 @@ import { projectLink } from '../../lib/project-links.js';
 export function getStaticPaths() {
   return loadProjects().flatMap((p) => {
     const target = projectLink(p, 'en');
-    return target ? [{ params: { slug: p.slug }, props: { target } }] : [];
+    return target && p.slug ? [{ params: { slug: p.slug }, props: { target } }] : [];
   });
 }
 const { target } = Astro.props;
