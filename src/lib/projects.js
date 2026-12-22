@@ -8,7 +8,12 @@ import { UI } from '../i18n/ui.js';
 
 const split = (v) => (v || '').split(';').map((s) => s.trim()).filter(Boolean);
 const hasCJK = (s) => /[\u3400-\u9fff]/.test(s || '');
-const imgExists = (f) => !!f && fs.existsSync(path.join(process.cwd(), 'public', 'images', f));
+const imagePath = (file) => {
+  if (!file) return '';
+  const imagesDir = path.join(process.cwd(), 'public', 'images');
+  const candidates = [file, `thumbnails/${file}`];
+  return candidates.find((candidate) => fs.existsSync(path.join(imagesDir, candidate))) || '';
+};
 
 export const areaByName = (name) => areas.find((a) => a.name === name);
 
@@ -48,8 +53,8 @@ export function loadProjects() {
         archive: g(r, 'Archive URL'),
         report: g(r, 'Report or PDF (file or URL)'),
         video: g(r, 'Video embed URL'),
-        thumb: imgExists(thumb) ? thumb : '',
-        gallery: split(r['Gallery images (; separated)']).filter(imgExists),
+        thumb: imagePath(thumb),
+        gallery: split(r['Gallery images (; separated)']).map(imagePath).filter(Boolean),
         featured: g(r, 'Featured').toLowerCase() === 'yes',
         impacts: g(r, 'Key impacts'),
         credits: g(r, 'Credits and recognition'),

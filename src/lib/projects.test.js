@@ -46,6 +46,12 @@ test('loads all Public Sharing records without slugs', () => {
   );
 });
 
+test('resolves thumbnail filenames from the thumbnails directory', () => {
+  const tattoo = loadProjects().find((project) => project.id === '001');
+
+  assert.equal(tattoo.thumb, 'thumbnails/the-tattoo-man.jpg');
+});
+
 test('groups bilingual projects under each of their languages', () => {
   const groups = groupByLanguage([
     { id: 'bilingual', languages: ['English', 'Chinese'] },
