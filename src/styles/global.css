@@ -444,8 +444,8 @@ h4 {
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
 
-.card > a,
-.card > .card-content {
+.card>a,
+.card>.card-content {
   display: grid;
   gap: .55rem;
   text-decoration: none;
@@ -575,8 +575,8 @@ h4 {
   display: grid;
 }
 
-.row > a,
-.row > .row-content {
+.row>a,
+.row>.row-content {
   display: grid;
   gap: 1.5rem;
   align-items: center;
@@ -585,8 +585,8 @@ h4 {
   text-decoration: none;
 }
 
-.row.has-img > a,
-.row.has-img > .row-content {
+.row.has-img>a,
+.row.has-img>.row-content {
   grid-template-columns: 7.5rem 1fr;
 }
 
@@ -623,8 +623,8 @@ h4 {
   }
 }
 
-.tile > a,
-.tile > .tile-content {
+.tile>a,
+.tile>.tile-content {
   display: grid;
   gap: .8rem;
   text-decoration: none;
@@ -934,6 +934,7 @@ a .u {
 
 /* Mouse and trackpad only, so nothing sticks after a tap on a phone */
 @media (hover: hover) {
+
   .site-name:hover,
   .lang:hover,
   .site-footer a:hover,
@@ -1209,6 +1210,7 @@ a:focus-visible .thumb img {
 }
 
 @media (hover: hover) {
+
   .pick a:hover .area-tag,
   .area h3 a:hover {
     filter: brightness(.94);
@@ -1245,7 +1247,7 @@ a:focus-visible .thumb img {
 }
 
 /* A pick without a picture: tinted text card */
-.pick.no-img > .card-content {
+.pick.no-img>.card-content {
   height: 100%;
   padding-top: 1rem;
   border-radius: .6rem;
@@ -1328,7 +1330,7 @@ a:focus-visible .thumb img {
 }
 
 /* Research: text only */
-.feature + .feature {
+.feature+.feature {
   padding-top: 4rem;
   border-top: 1px solid var(--line);
 }
@@ -1342,8 +1344,8 @@ a:focus-visible .thumb img {
 }
 
 /* Articles & Features: blog-style list */
-.articles .row.has-img > a,
-.articles .row.has-img > .row-content {
+.articles .row.has-img>a,
+.articles .row.has-img>.row-content {
   grid-template-columns: 11rem 1fr;
   gap: 2rem;
 }
@@ -1367,8 +1369,9 @@ a:focus-visible .thumb img {
 }
 
 @media (max-width: 599px) {
-  .articles .row.has-img > a,
-  .articles .row.has-img > .row-content {
+
+  .articles .row.has-img>a,
+  .articles .row.has-img>.row-content {
     grid-template-columns: 6.5rem 1fr;
     gap: 1rem;
     align-items: start;
