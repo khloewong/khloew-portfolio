@@ -1,11 +1,13 @@
 ---
 import { loadProjects } from '../../lib/projects.js';
-import { url } from '../../lib/url.js';
+import { projectLink } from '../../lib/project-links.js';
 export function getStaticPaths() {
-  return loadProjects().map((p) => ({ params: { slug: p.slug } }));
+  return loadProjects().flatMap((p) => {
+    const target = projectLink(p, 'en');
+    return target ? [{ params: { slug: p.slug }, props: { target } }] : [];
+  });
 }
-const { slug } = Astro.params;
-const target = url(`project/${slug}/`);
+const { target } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,5 +18,5 @@ const target = url(`project/${slug}/`);
     <link rel="canonical" href={target} />
     <meta name="robots" content="noindex" />
   </head>
-  <body><p>This page has moved. <a href={target}>Continue to the new page</a>.</p></body>
+  <body><p>This page has moved. <a href={target}>Continue to the published work</a>.</p></body>
 </html>

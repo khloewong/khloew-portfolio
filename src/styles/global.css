@@ -444,7 +444,8 @@ h4 {
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
 
-.card a {
+.card > a,
+.card > .card-content {
   display: grid;
   gap: .55rem;
   text-decoration: none;
@@ -574,7 +575,8 @@ h4 {
   display: grid;
 }
 
-.row a {
+.row > a,
+.row > .row-content {
   display: grid;
   gap: 1.5rem;
   align-items: center;
@@ -583,7 +585,8 @@ h4 {
   text-decoration: none;
 }
 
-.row.has-img a {
+.row.has-img > a,
+.row.has-img > .row-content {
   grid-template-columns: 7.5rem 1fr;
 }
 
@@ -620,7 +623,8 @@ h4 {
   }
 }
 
-.tile a {
+.tile > a,
+.tile > .tile-content {
   display: grid;
   gap: .8rem;
   text-decoration: none;

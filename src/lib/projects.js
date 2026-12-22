@@ -32,7 +32,7 @@ export function loadProjects() {
         name,
         nameLang: hasCJK(name) ? 'zh' : 'en',
         nameAlt: g(r, 'Title in other language'),
-        description: g(r, 'Brief description'),
+        description: g(r, 'Brief Description') || g(r, 'Brief description'),
         descriptionAlt: g(r, 'Description in other language'),
         areaName: area ? area.name : '',
         areaSlug: area ? area.slug : '',
@@ -65,10 +65,6 @@ export function loadProjects() {
 export function titleFor(p, lang) {
   if (p.nameLang !== lang && p.nameAlt) return { text: p.nameAlt, original: p.name, lang };
   return { text: p.name, original: '', lang: p.nameLang };
-}
-export function descFor(p, lang) {
-  if (p.nameLang !== lang && p.descriptionAlt) return p.descriptionAlt;
-  return p.description;
 }
 
 export const label = (obj, lang) => obj[lang] || obj.en;

@@ -6,8 +6,9 @@ import Groups from './Groups.astro';
 import cfg from '../../site.config.mjs';
 import { UI } from '../i18n/ui.js';
 import RowGroups from './RowGroups.astro';
-import { loadProjects, groupByFormat, groupByMedium, groupByYear, groupByOutlet, titleFor, descFor, label } from '../lib/projects.js';
+import { loadProjects, groupByFormat, groupByMedium, groupByYear, groupByOutlet, titleFor, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
+import { projectLink } from '../lib/project-links.js';
 
 const { area, lang } = Astro.props;
 const t = UI[lang];
@@ -69,11 +70,18 @@ const modes = area.layout === 'media'
         <h2>{g.title}</h2>
         {g.items.map((p) => {
           const ti = titleFor(p, lang);
+          const href = projectLink(p, lang);
           return (
             <article class="feature">
-              <a class="feature-img" href={route(lang, `project/${p.slug}/`)} tabindex="-1" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></a>
+              {href
+                ? <a class="feature-img" href={href} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></a>
+                : <div class="feature-img" aria-hidden="true"><Thumb p={p} ratio="4 / 3" label={p.format} /></div>}
               <div class="feature-body">
-                <h3><a href={route(lang, `project/${p.slug}/`)} lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</a></h3>
+                <h3>
+                  {href
+                    ? <a href={href} target="_blank" rel="noopener noreferrer" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</a>
+                    : <span lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span>}
+                </h3>
                 <dl class="facts">
                   {p.themes.length > 0 && (<><dt>{t.theme}</dt><dd>{p.themes.map(themeLabel).join(', ')}</dd></>)}
                   {p.affiliation && (<><dt>{t.affiliation}</dt><dd>{p.affiliation}</dd></>)}
@@ -81,7 +89,7 @@ const modes = area.layout === 'media'
                   {p.role && (<><dt>{t.role}</dt><dd>{p.role}</dd></>)}
                 </dl>
                 {p.impacts && (<div class="impact"><h4>{t.impacts}</h4><p>{p.impacts}</p></div>)}
-                <p><a class="more" href={route(lang, `project/${p.slug}/`)}>{t.openOther}</a></p>
+                {href && <p><a class="more" href={href} target="_blank" rel="noopener noreferrer">{t.openOther}</a></p>}
               </div>
             </article>
           );
@@ -96,12 +104,20 @@ const modes = area.layout === 'media'
         <ul class="gallery">
           {g.items.map((p) => {
             const ti = titleFor(p, lang);
+            const href = projectLink(p, lang);
             return (
               <li class="tile">
-                <a href={route(lang, `project/${p.slug}/`)}>
-                  <Thumb p={p} ratio="auto" label={p.format} />
-                  <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span><span class="meta">{p.year}</span></span>
-                </a>
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    <Thumb p={p} ratio="auto" label={p.format} />
+                    <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span><span class="meta">{p.year}</span></span>
+                  </a>
+                ) : (
+                  <div class="tile-content">
+                    <Thumb p={p} ratio="auto" label={p.format} />
+                    <span class="cap"><span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}>{ti.text}</span><span class="meta">{p.year}</span></span>
+                  </div>
+                )}
               </li>
             );
           })}
