@@ -1,1 +1,1 @@
-I am a journalist who cares about gender / sexuality, environment, cultural politics, decolonisation, and the intersections of technology and humanities.
+I am a journalist who cares about gender / sexuality, environment, cultural politics, decolonisation, and the intersections of technology and humanities. I am also an editor, researcher, data journalist & video producer.
