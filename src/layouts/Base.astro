@@ -23,7 +23,7 @@ const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={`${siteTitle}${lang === 'zh' ? '：' : ': '}${cfg.tagline[lang]}`} />
-    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('khFavicon.png')} type="image/png" />
     <link rel="alternate" hreflang={langCode(other)} href={route(other, path)} />
   </head>
   <body id="top" class={pageClass}>

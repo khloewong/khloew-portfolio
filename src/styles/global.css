@@ -252,7 +252,7 @@ h4 {
   align-items: start;
 }
 
-.feature + .feature {
+.feature+.feature {
   margin-top: 5rem;
   padding-top: 4rem;
   border-top: 1px solid var(--line);
@@ -343,8 +343,8 @@ h4 {
   font-size: max(var(--text-min), clamp(2.1rem, 5vw, 3.5rem) * var(--text-scale));
 }
 
-:lang(en) > body .section-word,
-:lang(en) > body .area-head h1 {
+:lang(en)>body .section-word,
+:lang(en)>body .area-head h1 {
   text-transform: lowercase;
 }
 
@@ -474,11 +474,11 @@ h4 {
   scroll-margin-top: 5.5rem;
 }
 
-.group + .group {
+.group+.group {
   margin-top: clamp(4.5rem, 9vw, 7.5rem);
 }
 
-.group > h2 {
+.group>h2 {
   margin-bottom: 2rem;
   font-family: var(--title-font);
   font-size: max(var(--text-min), 1.35rem * var(--text-scale));
@@ -493,7 +493,7 @@ h4 {
     align-items: start;
   }
 
-  .group.side > h2 {
+  .group.side>h2 {
     position: sticky;
     top: 6rem;
     margin-bottom: 0;
@@ -508,7 +508,7 @@ h4 {
   gap: 4.5rem 3.5rem;
 }
 
-.card > .card-content {
+.card>.card-content {
   gap: .55rem;
   align-content: start;
 }
@@ -522,8 +522,8 @@ h4 {
 }
 
 .cards .title {
-  font-size: max(var(--text-min), 1.45rem * var(--text-scale));
-  font-weight: 600;
+  font-size: max(var(--text-min), 1.8rem * var(--text-scale));
+  font-weight: 900;
 }
 
 /* On computers the two columns are staggered */
@@ -538,22 +538,22 @@ h4 {
 }
 
 /* Rows with small pictures (Public Sharing; larger for Articles & Features) */
-.row > .card-content {
+.row>.card-content {
   gap: 1.5rem;
   align-items: center;
   padding-block: 1.6rem;
   border-bottom: 1px solid var(--line);
 }
 
-.row:first-child > .card-content {
+.row:first-child>.card-content {
   padding-top: 0;
 }
 
-.row:last-child > .card-content {
+.row:last-child>.card-content {
   border-bottom: 0;
 }
 
-.row.has-img > .card-content {
+.row.has-img>.card-content {
   grid-template-columns: 7.5rem 1fr;
 }
 
@@ -562,7 +562,7 @@ h4 {
   gap: .3rem;
 }
 
-.articles .row.has-img > .card-content {
+.articles .row.has-img>.card-content {
   grid-template-columns: 11rem 1fr;
   gap: 2rem;
 }
@@ -586,7 +586,7 @@ h4 {
 }
 
 @media (max-width: 599px) {
-  .articles .row.has-img > .card-content {
+  .articles .row.has-img>.card-content {
     grid-template-columns: 6.5rem 1fr;
     gap: 1rem;
     align-items: start;
@@ -607,7 +607,7 @@ h4 {
   gap: 3rem 1.5rem;
 }
 
-.tile > .card-content {
+.tile>.card-content {
   gap: .8rem;
 }
 
@@ -811,7 +811,7 @@ h4 {
   padding-top: clamp(4rem, 9vw, 8rem);
 }
 
-.selected + .section-word {
+.selected+.section-word {
   margin-top: clamp(5rem, 11vw, 9rem);
 }
 
@@ -820,12 +820,13 @@ h4 {
   gap: 3.5rem 2.25rem;
 }
 
-.picks + .picks {
+.picks+.picks {
   margin-top: 4.5rem;
 }
 
 .pick {
-  container-type: inline-size; /* lets the sizes below follow the width of the card (cqi) */
+  container-type: inline-size;
+  /* lets the sizes below follow the width of the card (cqi) */
 }
 
 /* Area label with the subcategory beside it; it drops below only if there is no room */
@@ -901,7 +902,7 @@ h4 {
 }
 
 /* A pick without a picture: tinted text card */
-.pick.no-img > .card-content {
+.pick.no-img>.card-content {
   height: 100%;
   padding: 1.25rem 1rem 1.75rem;
   border-radius: .3rem;
@@ -1038,6 +1039,7 @@ h4 {
 }
 
 @media (min-width: 900px) {
+
   .timeline,
   .contact-body {
     margin-left: 25%;
@@ -1110,6 +1112,7 @@ a .u {
 
 /* Mouse and trackpad only, so nothing sticks after a tap on a phone */
 @media (hover: hover) {
+
   .site-name:hover,
   .lang:hover,
   .area-nav a:hover,
