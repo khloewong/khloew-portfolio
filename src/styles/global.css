@@ -901,8 +901,20 @@ h4 {
   height: 100%;
   padding: 1.25rem 1rem 1.75rem;
   border-radius: .3rem;
-  background: color-mix(in srgb, var(--area) 28%, white);
-  color: #111;
+  position: relative;
+  isolation: isolate;
+}
+
+/* The tint is a plain colour at 28% strength on its own layer (same look as before),
+   so dark mode extensions can recolour it together with the text */
+.pick.no-img>.card-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--area);
+  opacity: .28;
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
