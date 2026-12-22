@@ -1,45 +1,42 @@
 ---
-import Base from '../layouts/Base.astro';
-import cfg from '../../site.config.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { areas } from '../lib/categories.js';
-import { UI } from '../i18n/ui.js';
-import { route, url } from '../lib/url.js';
+import cfg from '../../site.config.mjs';
+import Base from '../layouts/Base.astro';
+import Portrait from './Portrait.astro';
 import Thumb from './Thumb.astro';
-import { loadProjects, featuredProjects, areaByName, titleFor, roleFor, label } from '../lib/projects.js';
-import { projectLink } from '../lib/project-links.js';
+import WorkLink from './WorkLink.astro';
+import WorkTitle from './WorkTitle.astro';
 import * as IntroEn from '../content/intro.en.md';
 import * as IntroZh from '../content/intro.zh.md';
-import Portrait from './Portrait.astro';
+import { UI } from '../i18n/ui.js';
+import { areas } from '../lib/categories.js';
+import { loadProjects, featuredProjects, groupByFormat, label, metaLine, roleFor } from '../lib/projects.js';
+import { projectLink } from '../lib/project-links.js';
+import { route, url } from '../lib/url.js';
+
 const { lang } = Astro.props;
 const t = UI[lang];
 const Intro = lang === 'zh' ? IntroZh.Content : IntroEn.Content;
+const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'public', 'images', cfg.portrait));
 const projects = loadProjects();
-const selected = featuredProjects(projects);
-// Subcategories to list under each area: those without any published project are left out.
-const filledFormats = (a) => a.formats.filter((f) => cfg.showEmptySections || projects.some((p) => p.areaName === a.name && p.format === f.value));
 // Row 1: the first three picks, large. Row 2: smaller picks with a picture. Row 3: picks without one.
+const selected = featuredProjects(projects);
 const rest = selected.slice(3);
 const tiers = [
   { name: 'key', items: selected.slice(0, 3) },
   { name: 'more', items: rest.filter((p) => p.thumb) },
   { name: 'text', items: rest.filter((p) => !p.thumb) },
-].filter((g) => g.items.length);
-// Format name under the area name, without any note in brackets.
-const formatOf = (p) => {
-  const f = areaByName(p.areaName).formats.find((x) => x.value === p.format);
-  return f ? (f[lang] || f.en).replace(/\s*[(（].*$/, '') : '';
-};
-const areaNo = (name) => areas.findIndex((a) => a.name === name) + 1;
-const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'public', 'images', cfg.portrait));
+].filter((tier) => tier.items.length);
+// Subcategories listed under each area (empty ones are left out, as on the area's own page).
+const subcategories = (area) => groupByFormat(area, projects.filter((p) => p.area === area), lang).filter((g) => g.id !== 'other');
 ---
-<Base lang={lang} current="home" path="">
+<Base lang={lang} current="home">
   <div class="wrap">
     <section class="intro">
-      <div class="intro-text">
+      <div>
         <h1><span class="hello">{t.hello}{lang === 'zh' ? '' : ' '}{cfg.siteTitle[lang]}</span><span class="sr-only">. </span><span class="headline">{cfg.headline[lang].split(/(?<=[/／])\s*/).map((part) => <span>{part} </span>)}</span></h1>
-        <div class="bio short"><Intro /></div>
+        <div class="bio"><Intro /></div>
         <p class="hero-actions"><a class="btn" href={route(lang, 'about/')}>{t.readBio}</a></p>
       </div>
       <figure class="portrait">
@@ -55,21 +52,18 @@ const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'pu
         {tiers.map((tier) => (
           <ul class={`picks picks-${tier.name}`}>
             {tier.items.map((p) => {
-              const ti = titleFor(p, lang);
               const href = projectLink(p, lang);
-              const Tag = href ? 'a' : 'div';
-              const attrs = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
               return (
-                <li class={`pick card area-${areaNo(p.areaName)}${p.thumb ? '' : ' no-img'}`}>
-                  <Tag class="card-content" {...attrs}>
-                    <span class="kicker"><span class="area-tag">{label(areaByName(p.areaName).label, lang)}</span>{formatOf(p) && <span class="kicker-format">{formatOf(p)}</span>}</span>
-                    {p.thumb && <Thumb p={p} ratio="16 / 9" label={p.format} />}
+                <li class={p.thumb ? 'pick card' : 'pick card no-img'}>
+                  <WorkLink href={href}>
+                    <span class="kicker"><span class="area-tag">{label(p.area, lang)}</span>{p.format && <span class="kicker-format">{label(p.format, lang)}</span>}</span>
+                    {p.thumb && <Thumb p={p} ratio="16 / 9" />}
                     <span class="pick-text">
-                      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}><span class="u">{ti.text}</span>{href && <><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></>}</span>
-                      <span class="role">{[roleFor(p, lang), p.affiliation, p.year].filter(Boolean).join('  ·  ')}</span>
+                      <WorkTitle p={p} lang={lang} href={href} />
+                      <span class="role">{metaLine(roleFor(p, lang), p.affiliation, p.year)}</span>
                       {tier.name === 'key' && p.credits && <span class="credit" lang="en">{p.credits}</span>}
                     </span>
-                  </Tag>
+                  </WorkLink>
                 </li>
               );
             })}
@@ -80,16 +74,16 @@ const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'pu
 
     <h2 class="section-word second" id="work">{t.allAreas}</h2>
     <section class="areas" aria-label={t.work}>
-      {areas.map((a, i) => (
-        <div class={`area area-${i + 1}`}>
-          <h3><a href={route(lang, `work/${a.slug}/`)}>{a.label[lang] || a.label.en}</a></h3>
-          {filledFormats(a).length > 0 && <ul>
-            {filledFormats(a).map((f) => (
-              <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' || a.layout === 'articles' ? '?group=format' : ''}#${f.slug}`)}><span class="u">{f[lang] || f.en}</span></a></li>
-            ))}
-          </ul>}
-        </div>
-      ))}
+      {areas.map((area) => {
+        const href = route(lang, `work/${area.slug}/`);
+        const subs = subcategories(area);
+        return (
+          <div class="area">
+            <h3><a class="area-tag" href={href}>{label(area, lang)}</a></h3>
+            {subs.length > 0 && <ul>{subs.map((g) => <li><a href={`${href}#${g.id}`}><span class="u">{g.title}</span></a></li>)}</ul>}
+          </div>
+        );
+      })}
     </section>
   </div>
 </Base>

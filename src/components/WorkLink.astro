@@ -1,0 +1,7 @@
+---
+// Wraps a project's picture and text: a link when the project has an address, a plain box when it does not.
+const { href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+const attrs = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<Tag class="card-content" {...attrs}><slot /></Tag>

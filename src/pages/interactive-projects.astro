@@ -1,15 +1,5 @@
 ---
+import Redirect from '../layouts/Redirect.astro';
 import { url } from '../lib/url.js';
-const target = url('work/visual-storytelling/');
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Redirecting</title>
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
-    <meta name="robots" content="noindex" />
-  </head>
-  <body><p>This page has moved. <a href={target}>Continue to the new page</a>.</p></body>
-</html>
+<Redirect target={url('work/visual-storytelling/')} />

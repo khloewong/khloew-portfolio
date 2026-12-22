@@ -1,28 +1,18 @@
 ---
+// Large card (Video Production, Visual Storytelling).
 import Thumb from './Thumb.astro';
-import { titleFor, roleFor } from '../lib/projects.js';
+import WorkLink from './WorkLink.astro';
+import WorkTitle from './WorkTitle.astro';
+import { metaLine, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
-import { UI } from '../i18n/ui.js';
-const { p, lang, ratio = '3 / 2', label = '' } = Astro.props;
-const t = UI[lang];
-const ti = titleFor(p, lang);
-const meta = [p.year, p.affiliation].filter(Boolean).join('  ·  ');
+const { p, lang } = Astro.props;
 const href = projectLink(p, lang);
 ---
 <li class="card">
-  {href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      <Thumb p={p} ratio={ratio} label={label || p.format} />
-      <span class="meta">{meta}</span>
-      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}><span class="u">{ti.text}</span><span class="ext" aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ({t.newTab})</span></span>
-      {p.role && <span class="role">{roleFor(p, lang)}</span>}
-    </a>
-  ) : (
-    <div class="card-content">
-      <Thumb p={p} ratio={ratio} label={label || p.format} />
-      <span class="meta">{meta}</span>
-      <span class="title" lang={ti.lang === 'zh' ? 'zh-Hant' : 'en'}><span class="u">{ti.text}</span></span>
-      {p.role && <span class="role">{roleFor(p, lang)}</span>}
-    </div>
-  )}
+  <WorkLink href={href}>
+    <Thumb p={p} ratio="16 / 9" />
+    <span class="meta">{metaLine(p.year, p.affiliation)}</span>
+    <WorkTitle p={p} lang={lang} href={href} />
+    {p.role && <span class="role">{roleFor(p, lang)}</span>}
+  </WorkLink>
 </li>

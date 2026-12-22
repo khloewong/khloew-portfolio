@@ -1,55 +1,54 @@
+// Checks the two data tables and the groupings. No test depends on a particular project or number of
+// projects, so updating the spreadsheet does not break them; mistakes in it do.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import { areas } from './categories.js';
-import { groupByLanguage, loadProjects } from './projects.js';
+import { readTable } from './csv.js';
+import { groupByFormat, groupByLanguage, groupByOutlet, groupByTheme, groupByYear, loadProjects } from './projects.js';
 
-test('category definitions match the current project areas', () => {
-  assert.deepEqual(
-    areas.map((area) => area.name),
-    ['Articles & Features', 'Video Production', 'Visual Storytelling', 'Research & Analytics', 'Public Sharing'],
-  );
+const rows = readTable('projects.csv').filter((r) => r['Project name']);
+const projects = loadProjects();
+
+test('every area and subcategory has a value, an address and both labels', () => {
+  for (const item of areas.flatMap((area) => [area, ...area.formats])) {
+    assert.ok(item.value && item.slug && item.en && item.zh, JSON.stringify(item));
+  }
 });
 
-test('loads published Research & Analytics projects into their configured formats', () => {
-  const research = loadProjects().filter((project) => project.areaName === 'Research & Analytics');
-
-  assert.deepEqual(
-    research.map((project) => [project.id, project.format]).sort(([a], [b]) => a.localeCompare(b)),
-    [
-      ['049', 'Data-driven Research Report'],
-      ['050', 'Thesis'],
-    ],
-  );
+test('projects.csv has the columns the site reads', () => {
+  for (const column of ['ID', 'Slug', 'Project name', 'Title in other language', 'Year', 'Project area', 'Format',
+    'Themes (; separated)', 'Brief Description', 'Description in other language', 'Language', 'Affiliation', 'Role / designation',
+    'Link URL', 'Link URL (other language)', 'Archive URL', 'Report or PDF (file or URL)', 'Video embed URL', 'Thumbnail file',
+    'Key impacts', 'Credits and recognition', 'Status', 'Best work']) {
+    assert.ok(column in rows[0], `projects.csv is missing the column "${column}"`);
+  }
 });
 
-test('reads the current Brief Description CSV header', () => {
-  const project = loadProjects().find((item) => item.id === '022');
-
-  assert.ok(project.description.startsWith('An investigation into Lynas'));
+test('every published row is loaded', () => {
+  assert.ok(projects.length >= rows.filter((r) => r.Status === 'Published').length);
 });
 
-test('loads every published project, including records without slugs', () => {
-  const projects = loadProjects();
-
-  assert.equal(projects.length, 60);
-  assert.ok(projects.every((project) => project.status === 'Published'));
-  assert.ok(projects.every((project) => project.areaName));
-  assert.ok(projects.some((project) => project.id === '058' && !project.slug));
+test('every project belongs to an area and subcategory listed in categories.csv', () => {
+  assert.deepEqual(projects.filter((p) => !p.area || !p.format).map((p) => p.name), []);
 });
 
-test('loads all Public Sharing records without slugs', () => {
-  const publicSharing = loadProjects().filter((project) => project.areaName === 'Public Sharing');
-
-  assert.deepEqual(
-    publicSharing.map((project) => project.id).sort(),
-    ['0', '053', '054', '055', '056', '057', '058', '059'],
-  );
+test('every thumbnail named in projects.csv exists', () => {
+  const images = path.join(process.cwd(), 'public', 'images');
+  const missing = rows.map((r) => r['Thumbnail file']).filter(Boolean)
+    .filter((file) => ![file, `thumbnails/${file}`].some((f) => fs.existsSync(path.join(images, f))));
+  assert.deepEqual(missing, []);
 });
 
-test('resolves thumbnail filenames from the thumbnails directory', () => {
-  const tattoo = loadProjects().find((project) => project.id === '001');
-
-  assert.equal(tattoo.thumb, 'thumbnails/the-tattoo-man.jpg');
+test('each grouping shows every project of an area, without repeating a heading', () => {
+  for (const area of areas) {
+    const items = projects.filter((p) => p.area === area);
+    for (const groups of [groupByFormat(area, items, 'en'), groupByTheme(items, 'en'), groupByYear(items, 'en'), groupByLanguage(items, 'en'), groupByOutlet(items, 'en')]) {
+      assert.equal(new Set(groups.flatMap((g) => g.items)).size, items.length);
+      assert.equal(new Set(groups.map((g) => g.id)).size, groups.length);
+    }
+  }
 });
 
 test('groups bilingual projects under each of their languages', () => {

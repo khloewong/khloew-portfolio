@@ -1,0 +1,15 @@
+---
+// Gallery picture with a caption (areas whose page layout is "Image gallery").
+import Thumb from './Thumb.astro';
+import WorkLink from './WorkLink.astro';
+import WorkTitle from './WorkTitle.astro';
+import { projectLink } from '../lib/project-links.js';
+const { p, lang } = Astro.props;
+const href = projectLink(p, lang);
+---
+<li class="tile">
+  <WorkLink href={href}>
+    <Thumb p={p} ratio="auto" />
+    <span class="cap"><WorkTitle p={p} lang={lang} href={href} /><span class="meta">{p.year}</span></span>
+  </WorkLink>
+</li>

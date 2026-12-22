@@ -106,7 +106,7 @@ To add a subcategory, fill a spare row from row 10 down: Level `Format`, the are
 
 The site uses **Bespoke Sans** (Indian Type Foundry, via Fontshare). The files are in `src/fonts` and are used exactly as supplied. Bespoke Sans has no Chinese characters, so Chinese text appears in your visitor's own system font (PingFang on Apple devices, Microsoft JhengHei on Windows).
 
-To change the font later, edit the two `@font-face` blocks and the `--font` line at the top of `src/styles/global.css`.
+To change the font later, edit the `@font-face` blocks and the `--font` line in `src/styles/theme.css`. Text size and colours are in the same file.
 
 Licence notes (read `src/fonts/BespokeSans-LICENSE-FFL.txt` for the full text): you may use the font on your own website, including self-hosting, for free. You may not edit or re-subset the font files, or hand them to other people. Your GitHub repository must be public for free hosting, so keep only the two `.woff2` files in the repository (as in this starter) and keep the original zip, with the TTF and OTF files, on your own computer.
 
@@ -186,7 +186,7 @@ In step 2 of Part H, the `CNAME` file goes in the `public` folder as before.
 - `src/fonts`: the Bespoke Sans web font files and licence
 - `src/data/projects.csv`: the database
 - `src/articles/`: full-text copies of articles
-- `src/pages/about.md`: About page text
 - `src/pages/`: other pages
-- `src/components/` and `src/styles/`: the filter panel and the look of the site
+- `src/styles/theme.css`: fonts, text size and colours
+- `src/components/` and `src/styles/global.css`: the building blocks of each page and their layout
 - `.github/workflows/deploy.yml`: the instruction that publishes the site (leave as is)

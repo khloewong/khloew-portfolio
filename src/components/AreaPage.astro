@@ -1,83 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
-import Groups from './Groups.astro';
-import FeatureGroups from './FeatureGroups.astro';
-import GalleryGroups from './GalleryGroups.astro';
+import GroupSet from './GroupSet.astro';
 import { UI } from '../i18n/ui.js';
-import RowGroups from './RowGroups.astro';
+import { areas } from '../lib/categories.js';
 import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, groupByTheme, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
-import { areas } from '../lib/categories.js';
 
 const { area, lang } = Astro.props;
 const t = UI[lang];
-const projects = loadProjects().filter((p) => p.areaName === area.name);
-const fmtGroups = groupByFormat(area, projects, lang);
+const { layout } = area;
+const title = label(area, lang);
+const projects = loadProjects().filter((p) => p.area === area);
 // Neighbouring areas, in the same order as the menu.
-const at = areas.findIndex((a) => a.slug === area.slug);
-const prev = areas[at - 1];
-const next = areas[at + 1];
-const areaTitle = label(area.label, lang);
+const [prev, next] = [area.number - 1, area.number + 1].map((n) => areas.find((a) => a.number === n));
+// The "Group by" buttons. The first one is shown when the page opens.
 const modes = [
-  { key: 'format', label: t.byFormat, groups: fmtGroups },
-  ...(area.layout === 'articles' ? [{ key: 'theme', label: t.byTheme, groups: groupByTheme(projects, lang) }] : []),
+  { key: 'format', label: t.byFormat, groups: groupByFormat(area, projects, lang) },
+  layout === 'articles' && { key: 'theme', label: t.byTheme, groups: groupByTheme(projects, lang) },
   { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
-  ...(area.layout === 'opinion' || area.layout === 'research'
-    ? [{ key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) }]
-    : []),
+  (layout === 'opinion' || layout === 'research') && { key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) },
   { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
-];
+].filter(Boolean);
 ---
-<Base title={areaTitle} lang={lang} current={area.slug} path={`work/${area.slug}/`}>
+<Base title={title} lang={lang} current={area.slug} path={`work/${area.slug}/`}>
   <div class="wrap">
     <header class="area-head">
       <p class="crumb"><a href={route(lang, '')}><span class="arrow-back" aria-hidden="true">←</span> {t.backHome}</a></p>
-      <h1>{areaTitle}</h1>
+      <h1>{title}</h1>
       <p class="lede">{label(area.blurb, lang)}</p>
     </header>
 
-    {projects.length === 0 && <p class="empty">{t.emptyArea}</p>}
-
-    {projects.length > 0 && (
+    {projects.length === 0 ? <p class="empty">{t.emptyArea}</p> : (
       <>
         <div class="groupbar" role="group" aria-label={t.groupBy}>
           <span>{t.groupBy}</span>
           {modes.map((m, i) => <button type="button" data-set={m.key} aria-pressed={String(i === 0)}>{m.label}</button>)}
         </div>
-        {modes.map((m, i) => area.layout === 'media'
-          ? <Groups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />
-          : area.layout === 'opinion' || area.layout === 'articles'
-            ? <RowGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} jump={m.key === 'format' || m.key === 'theme'} articles={area.layout === 'articles'} />
-            : area.layout === 'research'
-              ? <FeatureGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />
-              : <GalleryGroups name={m.key} groups={m.groups} lang={lang} hidden={i !== 0} />)}
+        {modes.map((m, i) => <GroupSet mode={m.key} groups={m.groups} layout={layout} lang={lang} hidden={i !== 0} />)}
         <script>
-          const sets = Array.from(document.querySelectorAll('.group-set'));
-          const buttons = Array.from(document.querySelectorAll('.groupbar button'));
-          const keys = buttons.map((b) => b.dataset.set);
-          function show(name, scroll) {
-            sets.forEach((s) => (s.hidden = s.dataset.group !== name));
-            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === name)));
-            if (scroll && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-          }
-          buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.set, false)));
-          const wanted = new URLSearchParams(location.search).get('group');
-          if (keys.includes(wanted)) show(wanted, true);
+          const sets = document.querySelectorAll<HTMLElement>('.group-set');
+          const buttons = document.querySelectorAll<HTMLElement>('.groupbar button');
+          buttons.forEach((button) => button.addEventListener('click', () => {
+            sets.forEach((s) => (s.hidden = s.dataset.group !== button.dataset.set));
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          }));
         </script>
       </>
     )}
 
     <nav class="pager" aria-label={t.moreWork}>
       {prev && (
-        <a class={`pager-prev area-${at}`} href={route(lang, `work/${prev.slug}/`)}>
+        <a class="pager-prev" href={route(lang, `work/${prev.slug}/`)}>
           <span class="meta"><span class="arrow-back" aria-hidden="true">←</span> {t.prevArea}</span>
-          <span class="title"><span class="u">{label(prev.label, lang)}</span></span>
+          <span class="title"><span class="u">{label(prev, lang)}</span></span>
         </a>
       )}
       {next && (
-        <a class={`pager-next area-${at + 2}`} href={route(lang, `work/${next.slug}/`)}>
+        <a class="pager-next" href={route(lang, `work/${next.slug}/`)}>
           <span class="meta">{t.nextArea} <span class="arrow-next" aria-hidden="true">→</span></span>
-          <span class="title"><span class="u">{label(next.label, lang)}</span></span>
+          <span class="title"><span class="u">{label(next, lang)}</span></span>
         </a>
       )}
     </nav>
@@ -85,6 +66,5 @@ const modes = [
       <a href={route(lang, '')}><span class="arrow-back" aria-hidden="true">←</span> {t.backHome}</a>
       <a href="#top"><span class="arrow-up" aria-hidden="true">↑</span> {t.backToTop}</a>
     </p>
-
   </div>
 </Base>

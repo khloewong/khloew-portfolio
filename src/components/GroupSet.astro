@@ -1,0 +1,37 @@
+---
+// All projects of an area under one "Group by" choice: a heading per group, then its projects.
+import Card from './Card.astro';
+import Feature from './Feature.astro';
+import Row from './Row.astro';
+import Tile from './Tile.astro';
+import { UI } from '../i18n/ui.js';
+
+// How each page layout (set in categories.csv) shows its projects.
+// side: the group heading stands to the left of the projects on computers.
+const LAYOUTS = {
+  media: { Item: Card, list: 'cards' },
+  gallery: { Item: Tile, list: 'gallery' },
+  research: { Item: Feature, side: true },
+  opinion: { Item: Row, list: 'rows', side: true, jump: true },
+  articles: { Item: Row, list: 'rows articles', side: true, jump: true },
+};
+const { mode, groups, layout, lang, hidden } = Astro.props;
+const { Item, list, side, jump } = LAYOUTS[layout];
+const List = list ? 'ul' : 'div';
+const showJump = jump && groups.length > 1 && (mode === 'format' || mode === 'theme');
+---
+<div class="group-set" data-group={mode} hidden={hidden}>
+  {showJump && (
+    <nav class="jump" aria-label="Subcategories">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  )}
+  {groups.map((g) => (
+    <section class={side ? 'group side' : 'group'} id={g.id}>
+      <h2>{g.title}</h2>
+      {g.items.length
+        ? <List class={list}>{g.items.map((p) => <Item p={p} lang={lang} layout={layout} mode={mode} />)}</List>
+        : <p class="empty">{UI[lang].emptyArea}</p>}
+    </section>
+  ))}
+</div>

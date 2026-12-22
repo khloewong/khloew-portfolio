@@ -1,0 +1,15 @@
+---
+// Sends old addresses to their new page.
+const { target, to = 'the new page' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><p>This page has moved. <a href={target}>Continue to {to}</a>.</p></body>
+</html>

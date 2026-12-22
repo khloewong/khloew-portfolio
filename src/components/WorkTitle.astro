@@ -1,0 +1,9 @@
+---
+// A project's title. The .u span carries the hover underline (see global.css).
+import NewTab from './NewTab.astro';
+import { titleFor } from '../lib/projects.js';
+import { langCode } from '../i18n/ui.js';
+const { p, lang, href } = Astro.props;
+const title = titleFor(p, lang);
+---
+<span class="title" lang={langCode(title.lang)}><span class="u">{title.text}</span>{href && <NewTab lang={lang} />}</span>

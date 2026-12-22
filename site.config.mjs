@@ -34,6 +34,6 @@ export default {
   portrait: 'wkh_round_portrait.png',
   portraitAlt: { en: 'Portrait of Wong Kai Hui', zh: '黃凱薈的肖像照' },
 
-  // The four areas and their subcategories now live in src/data/categories.csv
+  // The areas and their subcategories are in src/data/categories.csv
   // (rename them there, in English and Chinese).
 };

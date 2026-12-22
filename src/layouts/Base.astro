@@ -1,41 +1,43 @@
 ---
-import '../styles/global.css';
 import '../styles/theme.css';
+import '../styles/global.css';
 import cfg from '../../site.config.mjs';
 import { areas } from '../lib/categories.js';
-import { UI } from '../i18n/ui.js';
+import { UI, langCode } from '../i18n/ui.js';
+import { label } from '../lib/projects.js';
 import { route, url } from '../lib/url.js';
-const { title, description, lang = 'en', current = '', path = '' } = Astro.props;
+const { title, lang, current = '', path = '' } = Astro.props;
 const t = UI[lang];
 const other = lang === 'zh' ? 'en' : 'zh';
 const siteTitle = cfg.siteTitle[lang];
 // Area pages take their area's colour; every other page uses the home colour.
-const areaIndex = areas.findIndex((a) => a.slug === current) + 1;
-const pageClass = areaIndex ? `page-area area-${areaIndex}` : 'page-home';
+const area = areas.find((a) => a.slug === current);
+const pageClass = area ? `area-${area.number}` : 'page-home';
+const here = (name) => (current === name ? 'page' : undefined);
 const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 ---
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-Hant' : 'en'}>
+<html lang={langCode(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description || `${siteTitle}${lang === 'zh' ? '：' : ': '}${cfg.tagline[lang]}`} />
+    <meta name="description" content={`${siteTitle}${lang === 'zh' ? '：' : ': '}${cfg.tagline[lang]}`} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-    <link rel="alternate" hreflang={other === 'zh' ? 'zh-Hant' : 'en'} href={route(other, path)} />
+    <link rel="alternate" hreflang={langCode(other)} href={route(other, path)} />
   </head>
   <body id="top" class={pageClass}>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="wrap">
         <div class="bar">
-          <a class="site-name" href={route(lang, '')} aria-current={current === 'home' ? 'page' : undefined}>{siteTitle}</a>
-          <a class="lang" href={route(other, path)} hreflang={other === 'zh' ? 'zh-Hant' : 'en'} lang={other === 'zh' ? 'zh-Hant' : 'en'}>{t.switchTo}</a>
+          <a class="site-name" href={route(lang, '')} aria-current={here('home')}>{siteTitle}</a>
+          <a class="lang" href={route(other, path)} hreflang={langCode(other)} lang={langCode(other)}>{t.switchTo}</a>
         </div>
         <nav class="area-nav" aria-label={t.work}>
-          <a href={route(lang, '')} aria-current={current === 'home' ? 'page' : undefined}>{t.home}</a>
+          <a href={route(lang, '')} aria-current={here('home')}>{t.home}</a>
           {areas.map((a) => (
-            <a href={route(lang, `work/${a.slug}/`)} aria-current={current === a.slug ? 'page' : undefined}>{a.label[lang] || a.label.en}</a>
+            <a href={route(lang, `work/${a.slug}/`)} aria-current={here(a.slug)}>{label(a, lang)}</a>
           ))}
         </nav>
       </div>

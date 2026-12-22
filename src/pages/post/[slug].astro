@@ -1,22 +1,11 @@
 ---
+import Redirect from '../../layouts/Redirect.astro';
 import { loadProjects } from '../../lib/projects.js';
 import { projectLink } from '../../lib/project-links.js';
 export function getStaticPaths() {
-  return loadProjects().flatMap((p) => {
-    const target = projectLink(p, 'en');
-    return target && p.slug ? [{ params: { slug: p.slug }, props: { target } }] : [];
-  });
+  return loadProjects()
+    .map((p) => ({ params: { slug: p.slug }, props: { target: projectLink(p, 'en') } }))
+    .filter(({ params, props }) => params.slug && props.target);
 }
-const { target } = Astro.props;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Redirecting</title>
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
-    <meta name="robots" content="noindex" />
-  </head>
-  <body><p>This page has moved. <a href={target}>Continue to the published work</a>.</p></body>
-</html>
+<Redirect target={Astro.props.target} to="the published work" />

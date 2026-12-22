@@ -1,0 +1,32 @@
+---
+// Text block with project facts (Research & Analytics).
+import NewTab from './NewTab.astro';
+import { roleFor, themeFor, titleFor } from '../lib/projects.js';
+import { projectLink } from '../lib/project-links.js';
+import { UI, langCode } from '../i18n/ui.js';
+const { p, lang } = Astro.props;
+const t = UI[lang];
+const title = titleFor(p, lang);
+const href = projectLink(p, lang);
+const link = { href, target: '_blank', rel: 'noopener noreferrer' };
+const facts = [
+  [t.theme, p.themes.map((theme) => themeFor(theme, lang)).join(', ')],
+  [t.affiliation, p.affiliation],
+  [t.year, p.year],
+  [t.role, roleFor(p, lang)],
+].filter(([, value]) => value);
+---
+<article class="feature">
+  <div>
+    <h3>
+      {href
+        ? <a {...link} lang={langCode(title.lang)}><span class="u">{title.text}</span><NewTab lang={lang} /></a>
+        : <span lang={langCode(title.lang)}>{title.text}</span>}
+    </h3>
+    {href && <p><a class="more" {...link}>{t.openOther}<NewTab lang={lang} /></a></p>}
+  </div>
+  <div>
+    <dl class="facts">{facts.map(([name, value]) => <><dt>{name}</dt><dd>{value}</dd></>)}</dl>
+    {p.impacts && <div class="impact"><h4>{t.impacts}</h4><p>{p.impacts}</p></div>}
+  </div>
+</article>
