@@ -23,7 +23,6 @@ const tiers = [
   { name: 'more', items: rest.filter((p) => p.thumb) },
   { name: 'text', items: rest.filter((p) => !p.thumb) },
 ].filter((g) => g.items.length);
-// Each area has its own colour, set by its position in the menu (see AREA COLOURS in global.css).
 // Format name under the area name, without any note in brackets.
 const formatOf = (p) => {
   const f = areaByName(p.areaName).formats.find((x) => x.value === p.format);

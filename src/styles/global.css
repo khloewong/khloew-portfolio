@@ -1172,14 +1172,6 @@ a:focus-visible .thumb img {
   border-left: 2px solid var(--area, var(--line));
 }
 
-/* AREA COLOURS: light Morandi tones, one per area, in menu order. Change them here.
-   Keep them light, because the text on top is dark. */
-.area-1 { --area: #e6cdc9; } /* Articles & Features: dusty rose */
-.area-2 { --area: #c8d5df; } /* Video Production: haze blue */
-.area-3 { --area: #cdd8c5; } /* Visual Storytelling: sage */
-.area-4 { --area: #d8cfe0; } /* Research & Analytics: muted lilac */
-.area-5 { --area: #e9dcc0; } /* Public Sharing: oat */
-
 /* Area labels: rounded, button-like */
 .area-tag,
 .area h3 a {

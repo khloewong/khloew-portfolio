@@ -3,7 +3,8 @@
    Loaded after global.css, so anything here wins.
    ============================================================ */
 
-/* PAGE COLOURS. One near-white background (--bg) for every page. */
+/* PAGE COLOURS. Everything is black, white and grey, except the large titles
+   (see --headline and TITLE COLOURS below). */
 @font-face {
   font-family: 'Poppins';
   src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2');
@@ -18,15 +19,28 @@
   font-display: swap;
 }
 
+/* Large titles on the Chinese pages */
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  src: url('../fonts/ZenKakuGothicNew-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   /* Titles in round, friendly Poppins; everything else stays Bespoke Sans */
   --title-font: 'Poppins', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  --bg: #fffefb;
-  --ink: #1d2740;
-  --muted: #535c70;
-  --line: rgb(29 39 64 / .16);
-  --tint: rgb(29 39 64 / .07);
-  --focus: #1d2740;
+  --title-font-zh: 'Zen Kaku Gothic New', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --bg: #fff;
+  --ink: #111;
+  --muted: #5c5c5c;
+  --line: #dcdcdc;
+  --tint: #f2f2f2;
+  --focus: #111;
+  --area: #e6e6e6;
+  /* area labels, and a lighter mix of it behind text cards */
+  --headline: #1d2740;
+  /* the large title on the home page */
 }
 
 .page-home {
@@ -34,11 +48,31 @@
 }
 
 /* TITLE COLOURS: the big title on each area page, in menu order */
-.area-1 { --word: #a0665e; } /* Articles & Features */
-.area-2 { --word: #58788f; } /* Video Production */
-.area-3 { --word: #647b59; } /* Visual Storytelling */
-.area-4 { --word: #7f6b94; } /* Research & Analytics */
-.area-5 { --word: #907237; } /* Public Sharing */
+.area-1 {
+  --word: #a0665e;
+}
+
+/* Articles & Features */
+.area-2 {
+  --word: #58788f;
+}
+
+/* Video Production */
+.area-3 {
+  --word: #647b59;
+}
+
+/* Visual Storytelling */
+.area-4 {
+  --word: #7f6b94;
+}
+
+/* Research & Analytics */
+.area-5 {
+  --word: #907237;
+}
+
+/* Public Sharing */
 
 /* ---------- Header: one line on computers ---------- */
 @media (min-width: 1240px) {
@@ -97,13 +131,15 @@
   font-size: clamp(2.1rem, 5vw, 3.5rem);
 }
 
-:lang(en) > body .section-word,
-:lang(en) > body .area-head h1 {
+:lang(en)>body .section-word,
+:lang(en)>body .area-head h1 {
   text-transform: lowercase;
 }
 
 :lang(zh-Hant) .section-word,
 :lang(zh-Hant) .area-head h1 {
+  font-family: var(--title-font-zh);
+  font-weight: 900;
   font-size: clamp(2.6rem, 7vw, 5rem);
   letter-spacing: 0;
 }
@@ -120,7 +156,7 @@
   scroll-margin-top: 0;
 }
 
-.selected + .section-word {
+.selected+.section-word {
   margin-top: clamp(5rem, 11vw, 9rem);
 }
 
@@ -145,12 +181,14 @@
 
 .headline {
   display: block;
+  color: var(--headline);
   margin-top: .75rem;
   font-family: var(--title-font);
   font-size: clamp(2.75rem, 7.2vw, 5.4rem);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -.03em;
   line-height: 1.08;
+  max-width: 40rem;
 }
 
 .headline span {
@@ -159,12 +197,14 @@
 }
 
 :lang(zh-Hant) .headline {
+  font-family: var(--title-font-zh);
+  font-weight: 900;
   letter-spacing: 0;
   line-height: 1.2;
 }
 
 .bio.short {
-  max-width: 36rem;
+  max-width: 38rem;
 }
 
 .hero-actions {
@@ -193,7 +233,7 @@
   z-index: -1;
   inset: 0;
   border-radius: .3rem;
-  background: #f3dc6b;
+  background: #d9d9d9;
   translate: .4rem .4rem;
   transition: translate var(--speed) var(--ease);
 }
@@ -214,7 +254,7 @@
 
 .doodle {
   fill: none;
-  stroke: #4a3d0c;
+  stroke: var(--ink);
   stroke-width: 4.5;
   stroke-linecap: round;
 }
@@ -253,7 +293,7 @@
   border-radius: .3rem;
 }
 
-.pick.no-img > .card-content {
+.pick.no-img>.card-content {
   padding-block: 1.25rem .5rem;
   border-radius: .3rem;
   background: color-mix(in srgb, var(--area) 28%, white);
@@ -276,7 +316,7 @@
 }
 
 .timeline h3::before,
-.group > h2::before {
+.group>h2::before {
   content: '';
   position: absolute;
   left: -1.75rem;
@@ -301,6 +341,7 @@
 }
 
 @media (min-width: 900px) {
+
   .timeline,
   .contact-body {
     margin-left: 25%;
@@ -368,7 +409,7 @@
   margin-bottom: 3.5rem;
 }
 
-.group > h2 {
+.group>h2 {
   position: relative;
   margin-left: 1.75rem;
   padding-bottom: 0;
@@ -377,15 +418,15 @@
   font-size: 1.35rem;
 }
 
-.group-set[data-group] > .group + .group {
+.group-set[data-group]>.group+.group {
   margin-top: clamp(4.5rem, 9vw, 7.5rem);
 }
 
-.row:first-child > * {
+.row:first-child>* {
   padding-top: 0;
 }
 
-.row:last-child > * {
+.row:last-child>* {
   border-bottom: 0;
 }
 
@@ -401,7 +442,7 @@
     align-items: start;
   }
 
-  .group.side > h2 {
+  .group.side>h2 {
     position: sticky;
     top: 6rem;
     padding-right: 2rem;
@@ -434,7 +475,7 @@
   font-weight: 600;
 }
 
-/* Previous and next: outlined blocks, title in the colour of the area they open */
+/* Previous and next: outlined blocks */
 .pager {
   gap: 1.25rem;
   padding-top: 0;
@@ -448,7 +489,7 @@
 }
 
 .pager .title {
-  color: var(--word);
+  color: var(--ink);
 }
 
 .pager .meta {
