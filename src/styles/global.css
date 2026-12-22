@@ -902,6 +902,7 @@ h4 {
   padding: 1.25rem 1rem 1.75rem;
   border-radius: .3rem;
   background: color-mix(in srgb, var(--area) 28%, white);
+  color: #111;
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
@@ -1072,7 +1073,10 @@ h4 {
 .jump a,
 a .u {
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1.5px;
   transition: background-size var(--speed) var(--ease), color var(--speed) var(--ease);
 }
 
