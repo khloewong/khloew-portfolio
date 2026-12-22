@@ -23,6 +23,8 @@
   --tint: #f4f4f4;
   --focus: #1b5fd6;
   --font: 'Bespoke Sans', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-scale: .8; /* size of all text on the site: 1 is the original, .8 is 20% smaller */
+  --text-min: .6875rem; /* no text smaller than 11px */
   --measure: 64ch;
   --gap: clamp(3.5rem, 8vw, 7rem);
 }
@@ -43,7 +45,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 1.125rem;
+  font-size: max(var(--text-min), 1.125rem * var(--text-scale));
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
@@ -129,7 +131,7 @@ h4 {
 }
 
 .lang {
-  font-size: .95rem;
+  font-size: max(var(--text-min), .95rem * var(--text-scale));
   text-decoration: none;
 }
 
@@ -144,7 +146,7 @@ h4 {
   margin-top: 1.5rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--line);
-  font-size: .98rem;
+  font-size: max(var(--text-min), .98rem * var(--text-scale));
 }
 
 .area-nav a {
@@ -167,7 +169,7 @@ h4 {
   margin-top: calc(var(--gap) * 1.2);
   padding-block: 2.5rem 3.5rem;
   border-top: 1px solid var(--line);
-  font-size: .92rem;
+  font-size: max(var(--text-min), .92rem * var(--text-scale));
   color: var(--muted);
 }
 
@@ -211,14 +213,14 @@ h4 {
 }
 
 .intro h1 {
-  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-size: max(var(--text-min), clamp(2.4rem, 6vw, 4.2rem) * var(--text-scale));
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .intro .tagline {
   margin-top: 1.25rem;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-size: max(var(--text-min), clamp(1.1rem, 2vw, 1.35rem) * var(--text-scale));
   color: var(--muted);
   max-width: 34ch;
   line-height: 1.45;
@@ -256,7 +258,7 @@ h4 {
   place-items: center;
   padding: 2rem;
   text-align: center;
-  font-size: .85rem;
+  font-size: max(var(--text-min), .85rem * var(--text-scale));
   color: #9a9a9a;
 }
 
@@ -270,7 +272,7 @@ h4 {
 }
 
 .area h3 {
-  font-size: 1.35rem;
+  font-size: max(var(--text-min), 1.35rem * var(--text-scale));
   margin-bottom: 1.5rem;
 }
 
@@ -284,6 +286,7 @@ h4 {
 }
 
 .area ul {
+  font-size: max(var(--text-min), 1.6875rem * var(--text-scale));
   display: grid;
   gap: .7rem;
 }
@@ -321,7 +324,7 @@ h4 {
 }
 
 .crumb {
-  font-size: .92rem;
+  font-size: max(var(--text-min), .92rem * var(--text-scale));
   color: var(--muted);
   margin-bottom: 1.5rem;
 }
@@ -336,13 +339,13 @@ h4 {
 }
 
 .area-head h1 {
-  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-size: max(var(--text-min), clamp(2.2rem, 5.5vw, 3.8rem) * var(--text-scale));
   letter-spacing: -0.02em;
 }
 
 .lede {
   margin-top: 1.25rem;
-  font-size: 1.2rem;
+  font-size: max(var(--text-min), 1.2rem * var(--text-scale));
   color: var(--muted);
   max-width: 46ch;
   line-height: 1.55;
@@ -363,7 +366,7 @@ h4 {
 }
 
 .group>h2 {
-  font-size: 1.35rem;
+  font-size: max(var(--text-min), 1.35rem * var(--text-scale));
   margin-bottom: 2rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
@@ -375,7 +378,7 @@ h4 {
   align-items: center;
   gap: .5rem;
   margin-bottom: 4rem;
-  font-size: .92rem;
+  font-size: max(var(--text-min), .92rem * var(--text-scale));
   color: var(--muted);
 }
 
@@ -432,7 +435,7 @@ h4 {
   place-items: center;
   padding: 1rem;
   text-align: center;
-  font-size: .8rem;
+  font-size: max(var(--text-min), .8rem * var(--text-scale));
   color: #9a9a9a;
   letter-spacing: .02em;
 }
@@ -467,14 +470,14 @@ h4 {
 .card .meta,
 .row .meta,
 .cap .meta {
-  font-size: .85rem;
+  font-size: max(var(--text-min), .85rem * var(--text-scale));
   color: var(--muted);
 }
 
 .card .title,
 .row .title,
 .cap .title {
-  font-size: 1.1rem;
+  font-size: max(var(--text-min), 1.1rem * var(--text-scale));
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -510,7 +513,7 @@ h4 {
 }
 
 .feature h3 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: max(var(--text-min), clamp(1.6rem, 3vw, 2.2rem) * var(--text-scale));
   letter-spacing: -0.015em;
   margin-bottom: 1.75rem;
 }
@@ -527,7 +530,7 @@ h4 {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: .7rem 2rem;
-  font-size: .98rem;
+  font-size: max(var(--text-min), .98rem * var(--text-scale));
 }
 
 .facts dt {
@@ -539,7 +542,7 @@ h4 {
 }
 
 .impact h4 {
-  font-size: .85rem;
+  font-size: max(var(--text-min), .85rem * var(--text-scale));
   color: var(--muted);
   font-weight: 500;
   letter-spacing: 0;
@@ -558,7 +561,7 @@ h4 {
   flex-wrap: wrap;
   gap: .5rem 2rem;
   margin-bottom: 4rem;
-  font-size: .95rem;
+  font-size: max(var(--text-min), .95rem * var(--text-scale));
 }
 
 .jump a {
@@ -599,7 +602,7 @@ h4 {
 .gallery-group>h2 {
   border-bottom: 0;
   margin-bottom: 2.5rem;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: max(var(--text-min), clamp(1.6rem, 3vw, 2.2rem) * var(--text-scale));
   padding-bottom: 0;
 }
 
@@ -660,7 +663,7 @@ h4 {
 }
 
 .project-head h1 {
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: max(var(--text-min), clamp(2rem, 5vw, 3.6rem) * var(--text-scale));
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -668,7 +671,7 @@ h4 {
 .orig {
   margin-top: 1rem;
   color: var(--muted);
-  font-size: .95rem;
+  font-size: max(var(--text-min), .95rem * var(--text-scale));
 }
 
 .headline-facts {
@@ -679,7 +682,7 @@ h4 {
 }
 
 .headline-facts dt {
-  font-size: .82rem;
+  font-size: max(var(--text-min), .82rem * var(--text-scale));
   color: var(--muted);
 }
 
@@ -705,7 +708,7 @@ h4 {
 .project-body .lede {
   margin-top: 0;
   max-width: 40ch;
-  font-size: 1.35rem;
+  font-size: max(var(--text-min), 1.35rem * var(--text-scale));
   color: var(--ink);
 }
 
@@ -718,7 +721,7 @@ h4 {
 .button {
   display: inline-block;
   font-weight: 500;
-  font-size: .98rem;
+  font-size: max(var(--text-min), .98rem * var(--text-scale));
   background: var(--ink);
   color: #fff;
   padding: .8rem 1.4rem;
@@ -766,7 +769,7 @@ h4 {
 }
 
 .block.text h2 {
-  font-size: 1.1rem;
+  font-size: max(var(--text-min), 1.1rem * var(--text-scale));
   margin-bottom: .8rem;
 }
 
@@ -797,12 +800,12 @@ h4 {
 }
 
 .prose h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: max(var(--text-min), clamp(2.2rem, 5vw, 3.4rem) * var(--text-scale));
   margin-bottom: 3rem;
 }
 
 .prose h2 {
-  font-size: 1.2rem;
+  font-size: max(var(--text-min), 1.2rem * var(--text-scale));
   margin: 3.5rem 0 1rem;
 }
 
@@ -1068,12 +1071,12 @@ a:focus-visible .thumb img {
 }
 
 .pager .meta {
-  font-size: .92rem;
+  font-size: max(var(--text-min), .92rem * var(--text-scale));
   color: var(--muted);
 }
 
 .pager .title {
-  font-size: clamp(1.15rem, 3vw, 1.7rem);
+  font-size: max(var(--text-min), clamp(1.15rem, 3vw, 1.7rem) * var(--text-scale));
   font-weight: 600;
   line-height: 1.25;
 }
@@ -1093,14 +1096,14 @@ a:focus-visible .thumb img {
   justify-content: space-between;
   gap: .5rem 2rem;
   margin-top: 3rem;
-  font-size: .95rem;
+  font-size: max(var(--text-min), .95rem * var(--text-scale));
 }
 
 /* ============================================================
    HOME PAGE (Dec 2026): short introduction, selected work, biography
    ============================================================ */
 .role {
-  font-size: .85rem;
+  font-size: max(var(--text-min), .85rem * var(--text-scale));
   line-height: 1.45;
   color: var(--muted);
 }
@@ -1128,7 +1131,7 @@ a:focus-visible .thumb img {
 
 .bio.short {
   margin-top: 1.75rem;
-  font-size: 1.2rem;
+  font-size: max(var(--text-min), 1.2rem * var(--text-scale));
 }
 
 .bio.short p {
@@ -1155,7 +1158,7 @@ a:focus-visible .thumb img {
 }
 
 .section-title {
-  font-size: 1.35rem;
+  font-size: max(var(--text-min), 1.35rem * var(--text-scale));
   padding-top: 1.5rem;
   margin-bottom: 2rem;
   border-top: 1px solid var(--line);
@@ -1173,7 +1176,7 @@ a:focus-visible .thumb img {
 }
 
 .credit {
-  font-size: .85rem;
+  font-size: max(var(--text-min), .85rem * var(--text-scale));
   line-height: 1.45;
   padding-left: .75rem;
   border-left: 2px solid var(--area, var(--line));
@@ -1195,7 +1198,7 @@ a:focus-visible .thumb img {
   display: grid;
   gap: .35rem;
   justify-items: start;
-  font-size: .95rem;
+  font-size: max(var(--text-min), .95rem * var(--text-scale));
   line-height: 1.35;
 }
 
@@ -1230,20 +1233,20 @@ a:focus-visible .thumb img {
 }
 
 .picks-text .title {
-  font-size: 1.15rem;
+  font-size: max(var(--text-min), 1.15rem * var(--text-scale));
 }
 
 .picks-key .title {
-  font-size: 1.45rem;
+  font-size: max(var(--text-min), 1.45rem * var(--text-scale));
   line-height: 1.25;
 }
 
 .picks-more .title {
-  font-size: 1.02rem;
+  font-size: max(var(--text-min), 1.02rem * var(--text-scale));
 }
 
 .picks-more .role {
-  font-size: .82rem;
+  font-size: max(var(--text-min), .82rem * var(--text-scale));
 }
 
 /* A pick without a picture: tinted text card */
@@ -1326,7 +1329,7 @@ a:focus-visible .thumb img {
 }
 
 .cards.large .title {
-  font-size: 1.3rem;
+  font-size: max(var(--text-min), 1.3rem * var(--text-scale));
 }
 
 /* Research: text only */
@@ -1351,7 +1354,7 @@ a:focus-visible .thumb img {
 }
 
 .articles .title {
-  font-size: 1.3rem;
+  font-size: max(var(--text-min), 1.3rem * var(--text-scale));
 }
 
 .articles .row-text {
@@ -1360,7 +1363,7 @@ a:focus-visible .thumb img {
 }
 
 .summary {
-  font-size: 1rem;
+  font-size: max(var(--text-min), 1rem * var(--text-scale));
   line-height: 1.55;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1378,7 +1381,7 @@ a:focus-visible .thumb img {
   }
 
   .articles .title {
-    font-size: 1.05rem;
+    font-size: max(var(--text-min), 1.05rem * var(--text-scale));
   }
 
   .summary {
@@ -1394,18 +1397,18 @@ a:focus-visible .thumb img {
   }
 
   .area h3 {
-    font-size: 1.2rem;
+    font-size: max(var(--text-min), 1.2rem * var(--text-scale));
   }
 
   .area ul {
-    font-size: 1rem;
+    font-size: max(var(--text-min), 1.5rem * var(--text-scale));
   }
 }
 
 /* Format (Op-ed, Documentary...) under the area name on home page picks */
 .kicker-format {
   display: block;
-  font-size: .85rem;
+  font-size: max(var(--text-min), .85rem * var(--text-scale));
   font-weight: 400;
   color: var(--muted);
 }

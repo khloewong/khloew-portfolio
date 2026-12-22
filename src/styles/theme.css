@@ -115,7 +115,7 @@
 .area-head h1 {
   color: var(--word);
   font-family: var(--title-font);
-  font-size: clamp(2.7rem, 8vw, 5.75rem);
+  font-size: max(var(--text-min), clamp(2.7rem, 8vw, 5.75rem) * var(--text-scale));
   font-weight: 800;
   letter-spacing: -.03em;
   word-spacing: .08em;
@@ -128,7 +128,7 @@
 }
 
 .section-word.second {
-  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  font-size: max(var(--text-min), clamp(2.1rem, 5vw, 3.5rem) * var(--text-scale));
 }
 
 :lang(en)>body .section-word,
@@ -140,7 +140,7 @@
 :lang(zh-Hant) .area-head h1 {
   font-family: var(--title-font-zh);
   font-weight: 900;
-  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-size: max(var(--text-min), clamp(2.6rem, 7vw, 5rem) * var(--text-scale));
   letter-spacing: 0;
 }
 
@@ -174,7 +174,7 @@
 .hello {
   display: block;
   font-family: var(--title-font);
-  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  font-size: max(var(--text-min), clamp(1.1rem, 2.1vw, 1.5rem) * var(--text-scale));
   font-weight: 600;
   line-height: 1.4;
 }
@@ -184,7 +184,7 @@
   color: var(--headline);
   margin-top: .75rem;
   font-family: var(--title-font);
-  font-size: clamp(2.75rem, 7.2vw, 5.4rem);
+  font-size: max(var(--text-min), clamp(2.75rem, 7.2vw, 5.4rem) * var(--text-scale));
   font-weight: 900;
   letter-spacing: -.03em;
   line-height: 1.08;
@@ -312,11 +312,10 @@
   position: relative;
   font-family: var(--title-font);
   margin-bottom: .75rem;
-  font-size: 1.3rem;
+  font-size: max(var(--text-min), 1.3rem * var(--text-scale));
 }
 
-.timeline h3::before,
-.group>h2::before {
+.timeline h3::before {
   content: '';
   position: absolute;
   left: -1.75rem;
@@ -351,7 +350,7 @@
 /* ---------- About page: contact ---------- */
 .contact-body {
   max-width: 44rem;
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-size: max(var(--text-min), clamp(1.2rem, 2vw, 1.45rem) * var(--text-scale));
   line-height: 1.5;
 }
 
@@ -386,7 +385,7 @@
   max-width: none;
   /* as wide as the page title */
   margin-top: 1.75rem;
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-size: max(var(--text-min), clamp(1.2rem, 2vw, 1.45rem) * var(--text-scale));
   color: var(--ink);
 }
 
@@ -412,12 +411,11 @@
 }
 
 .group>h2 {
-  position: relative;
-  margin-left: 1.75rem;
   padding-bottom: 0;
   border-bottom: 0;
   font-family: var(--title-font);
-  font-size: 1.35rem;
+  font-weight: 800;
+  font-size: max(var(--text-min), 1.35rem * var(--text-scale));
 }
 
 .group-set[data-group]>.group+.group {
@@ -473,7 +471,7 @@
 }
 
 .cards.large .title {
-  font-size: 1.45rem;
+  font-size: max(var(--text-min), 1.45rem * var(--text-scale));
   font-weight: 600;
 }
 
@@ -514,4 +512,32 @@
   .groupbar button[aria-pressed='true']:hover {
     border-color: var(--ink);
   }
+}
+
+/* Format name on the same line as the area label */
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .75rem;
+}
+
+/* Home cards: the detail line (role, outlet, year) scales with the width of its card,
+   and is never longer than two rows. Anything beyond that ends in "…" */
+.pick {
+  container-type: inline-size;
+}
+
+.picks .role {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: max(var(--text-min), clamp(.72rem, .58rem + .9cqi, .8rem) * var(--text-scale));
+}
+
+/* Small cards: the picture shrinks with the card, leaving room for the text */
+.picks-more .card-content {
+  grid-template-columns: clamp(5rem, 51cqi - 3.1rem, 9rem) minmax(0, 1fr);
 }

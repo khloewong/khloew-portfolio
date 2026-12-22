@@ -15,7 +15,10 @@ import Portrait from './Portrait.astro';
 const { lang } = Astro.props;
 const t = UI[lang];
 const Intro = lang === 'zh' ? IntroZh.Content : IntroEn.Content;
-const selected = featuredProjects(loadProjects());
+const projects = loadProjects();
+const selected = featuredProjects(projects);
+// Subcategories to list under each area: those without any published project are left out.
+const filledFormats = (a) => a.formats.filter((f) => cfg.showEmptySections || projects.some((p) => p.areaName === a.name && p.format === f.value));
 // Row 1: the first three picks, large. Row 2: smaller picks with a picture. Row 3: picks without one.
 const rest = selected.slice(3);
 const tiers = [
@@ -80,11 +83,11 @@ const hasPortrait = !!cfg.portrait && fs.existsSync(path.join(process.cwd(), 'pu
       {areas.map((a, i) => (
         <div class={`area area-${i + 1}`}>
           <h3><a href={route(lang, `work/${a.slug}/`)}>{a.label[lang] || a.label.en}</a></h3>
-          <ul>
-            {a.formats.map((f) => (
+          {filledFormats(a).length > 0 && <ul>
+            {filledFormats(a).map((f) => (
               <li><a href={route(lang, `work/${a.slug}/${a.layout === 'media' || a.layout === 'articles' ? '?group=format' : ''}#${f.slug}`)}><span class="u">{f[lang] || f.en}</span></a></li>
             ))}
-          </ul>
+          </ul>}
         </div>
       ))}
     </section>
