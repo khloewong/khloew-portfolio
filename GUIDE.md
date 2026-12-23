@@ -104,11 +104,11 @@ To add a subcategory, fill a spare row from row 10 down: Level `Format`, the are
 
 ## Part D5: The font
 
-The site uses **Zen Kaku Gothic Antique** for all text except the large titles, which use **Poppins** in English and **Zen Kaku Gothic New** in Chinese. It is a Japanese font, so some Traditional and Simplified Chinese characters are missing; those appear in the visitor's own system font (PingFang on Apple devices, Microsoft JhengHei on Windows).
+The site uses **Wix Madefor Text** for English text and **Noto Sans TC** for Chinese text, with simplified characters from the matching **Noto Sans SC**. The large titles use **Poppins** in English and **Zen Kaku Gothic New** in Chinese. Zen Kaku Gothic New is a Japanese font that lacks some Chinese characters, so check any new large title.
 
-To change the font later, edit the `--font` line in `src/styles/theme.css`. Text size and colours are in the same file. `src/styles/zen-antique.css` loads the font in small pieces from `src/fonts/zen-antique`.
+To change the font later, edit the `--font` line in `src/styles/theme.css`. Text size and colours are in the same file. `src/styles/noto-sans-tc.css` loads the Chinese font in small pieces from `src/fonts/noto-sans-tc`.
 
-Licence: all three fonts are under the SIL Open Font Licence (`src/fonts/OFL.txt` and `Poppins-LICENSE-OFL.txt`).
+Licence: all of these fonts are under the SIL Open Font Licence (see the licence files in `src/fonts`).
 
 ## Part D3: The English and Chinese switch
 

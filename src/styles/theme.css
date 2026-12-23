@@ -3,8 +3,44 @@
    Fonts, text size and colours live here; global.css uses them.
    ============================================================ */
 
-/* All text except the large titles: Zen Kaku Gothic Antique, loaded in zen-antique.css.
-   Large titles: Poppins in English, Zen Kaku Gothic New in Chinese. */
+/* All text except the large titles: Wix Madefor Text in English,
+   Noto Sans TC (loaded in noto-sans-tc.css) for Chinese characters. */
+@font-face {
+  font-family: 'Wix Madefor Text';
+  src: url('../fonts/wix-madefor-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Wix Madefor Text';
+  src: url('../fonts/wix-madefor-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Wix Madefor Text';
+  src: url('../fonts/wix-madefor-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Wix Madefor Text';
+  src: url('../fonts/wix-madefor-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Wix Madefor Text';
+  src: url('../fonts/wix-madefor-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* Large titles: Poppins in English, Zen Kaku Gothic New in Chinese */
 @font-face {
   font-family: 'Poppins';
   src: url('../fonts/poppins-latin-800-normal.woff2') format('woff2');
@@ -20,9 +56,9 @@
 }
 
 :root {
-  --font: 'Zen Kaku Gothic Antique', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Wix Madefor Text', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --title-font: 'Poppins', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  --title-font-zh: 'Zen Kaku Gothic New', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --title-font-zh: 'Zen Kaku Gothic New', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif;
 
   --text-scale: 1;
   /* size of all text on the site: 1 is the original, .8 is 20% smaller */
@@ -77,3 +113,6 @@
 }
 
 /* Public Sharing */
+.area-6 {
+  --word: #a0665e;
+}
