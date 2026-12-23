@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { areas } from './categories.js';
 import { readTable } from './csv.js';
-import { groupByFormat, groupByLanguage, groupByOutlet, groupByTheme, groupByYear, loadProjects } from './projects.js';
+import { groupByFormat, groupByLanguage, groupByAffiliation, groupByTheme, groupByYear, loadProjects } from './projects.js';
 
 const rows = readTable('projects.csv').filter((r) => r['Project name']);
 const projects = loadProjects();
@@ -44,7 +44,7 @@ test('every thumbnail named in projects.csv exists', () => {
 test('each grouping shows every project of an area, without repeating a heading', () => {
   for (const area of areas) {
     const items = projects.filter((p) => p.area === area);
-    for (const groups of [groupByFormat(area, items, 'en'), groupByTheme(items, 'en'), groupByYear(items, 'en'), groupByLanguage(items, 'en'), groupByOutlet(items, 'en')]) {
+    for (const groups of [groupByFormat(area, items, 'en'), groupByTheme(items, 'en'), groupByYear(items, 'en'), groupByLanguage(items, 'en'), groupByAffiliation(items, 'en')]) {
       assert.equal(new Set(groups.flatMap((g) => g.items)).size, items.length);
       assert.equal(new Set(groups.map((g) => g.id)).size, groups.length);
     }

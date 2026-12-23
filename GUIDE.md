@@ -66,8 +66,8 @@ Leave `customDomainLive` as `false` and `includeDrafts` as `true` for now.
 How each column is used:
 - **Project area** and **Format** decide where a project appears. A blank Format places it under "Other" in its area.
 - **Medium** (Text, Video, Interactive, Audio, Visual) groups the Journalism page by default.
-- Journalism and Opinion pages have a "Group by" bar. Opinion groups by Format (default), Year or Outlet. Outlet uses the **Affiliation** column, so spell each outlet the same way every time.
-- **Year** and **Affiliation** show on cards. **Role** and **Key impacts** also show on Research & Analytics blocks.
+- Each area page has a "Group by" bar. Its options are listed per area in `GROUPINGS` in `src/components/AreaPage.astro`; the first is the default. Affiliation uses the **Affiliation** column, so spell each name the same way every time.
+- **Year** and **Affiliation** show on cards. **Role** and **Key impacts** also show on Research blocks.
 - **Title in other language** and **Description in other language**: fill only where you have a translation. If the original title is Chinese, type the English title here, and the reverse. Visitors reading in the other language see the translation. Otherwise they see the original title.
 - A row appears if Status is `Published`. `Draft` rows show only while `includeDrafts` is `true`.
 - Slug must be unique, lowercase, with hyphens. It identifies the row internally; project-detail pages are not generated.
@@ -104,11 +104,11 @@ To add a subcategory, fill a spare row from row 10 down: Level `Format`, the are
 
 ## Part D5: The font
 
-The site uses **Bespoke Sans** (Indian Type Foundry, via Fontshare). The files are in `src/fonts` and are used exactly as supplied. Bespoke Sans has no Chinese characters, so Chinese text appears in your visitor's own system font (PingFang on Apple devices, Microsoft JhengHei on Windows).
+The site uses **Wix Madefor Text** for English text and **Noto Sans TC** for Chinese text, with simplified characters from the matching **Noto Sans SC**. The large titles use **Poppins** in English and **Zen Kaku Gothic New** in Chinese. Zen Kaku Gothic New is a Japanese font that lacks some Chinese characters, so check any new large title.
 
-To change the font later, edit the `@font-face` blocks and the `--font` line in `src/styles/theme.css`. Text size and colours are in the same file.
+To change the font later, edit the `--font` line in `src/styles/theme.css`. Text size and colours are in the same file. `src/styles/noto-sans-tc.css` loads the Chinese font in small pieces from `src/fonts/noto-sans-tc`.
 
-Licence notes (read `src/fonts/BespokeSans-LICENSE-FFL.txt` for the full text): you may use the font on your own website, including self-hosting, for free. You may not edit or re-subset the font files, or hand them to other people. Your GitHub repository must be public for free hosting, so keep only the two `.woff2` files in the repository (as in this starter) and keep the original zip, with the TTF and OTF files, on your own computer.
+Licence: all of these fonts are under the SIL Open Font Licence (see the licence files in `src/fonts`).
 
 ## Part D3: The English and Chinese switch
 
@@ -183,7 +183,7 @@ In step 2 of Part H, the `CNAME` file goes in the `public` folder as before.
 - `src/content/`: your biography in English and Chinese
 - `src/i18n/ui.js`: interface words in both languages
 - `public/images` and `public/files`: pictures and PDFs
-- `src/fonts`: the Bespoke Sans web font files and licence
+- `src/fonts`: the web font files and licences
 - `src/data/projects.csv`: the database
 - `src/articles/`: full-text copies of articles
 - `src/pages/`: other pages
