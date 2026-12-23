@@ -11,7 +11,7 @@ import * as IntroEn from '../content/intro.en.md';
 import * as IntroZh from '../content/intro.zh.md';
 import { UI } from '../i18n/ui.js';
 import { areas } from '../lib/categories.js';
-import { loadProjects, featuredProjects, groupByFormat, label, metaLine, roleFor } from '../lib/projects.js';
+import { affiliationFor, loadProjects, featuredProjects, groupByFormat, label, metaLine, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
 import { route, url } from '../lib/url.js';
 
@@ -60,7 +60,7 @@ const subcategories = (area) => groupByFormat(area, projects.filter((p) => p.are
                     {p.thumb && <Thumb p={p} ratio="16 / 9" />}
                     <span class="pick-text">
                       <WorkTitle p={p} lang={lang} href={href} />
-                      <span class="role">{metaLine(roleFor(p, lang), p.affiliation, p.year)}</span>
+                      <span class="role">{metaLine(roleFor(p, lang), affiliationFor(p, lang), p.year)}</span>
                       {tier.name === 'key' && p.credits && <span class="credit" lang="en">{p.credits}</span>}
                     </span>
                   </WorkLink>

@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { areas } from './categories.js';
 import { readTable } from './csv.js';
-import { groupByFormat, groupByLanguage, groupByAffiliation, groupByTheme, groupByYear, loadProjects } from './projects.js';
+import { affiliationFor, groupByFormat, groupByLanguage, groupByAffiliation, groupByTheme, groupByYear, loadProjects } from './projects.js';
 
 const rows = readTable('projects.csv').filter((r) => r['Project name']);
 const projects = loadProjects();
@@ -19,7 +19,7 @@ test('every area and subcategory has a value, an address and both labels', () =>
 
 test('projects.csv has the columns the site reads', () => {
   for (const column of ['ID', 'Slug', 'Project name', 'Title in other language', 'Year', 'Project area', 'Format',
-    'Themes (; separated)', 'Brief Description', 'Description in other language', 'Language', 'Affiliation', 'Role / designation',
+    'Themes (; separated)', 'Brief Description', 'Description in other language', 'Language', 'Affiliation in English', 'Affiliation in Chinese', 'Role / designation',
     'Link URL', 'Link URL (other language)', 'Archive URL', 'Report or PDF (file or URL)', 'Video embed URL', 'Thumbnail file',
     'Key impacts', 'Credits and recognition', 'Status', 'Best work']) {
     assert.ok(column in rows[0], `projects.csv is missing the column "${column}"`);
@@ -66,4 +66,12 @@ test('groups bilingual projects under each of their languages', () => {
       ['Other', ['unspecified']],
     ],
   );
+});
+
+test('affiliations follow the page language and fall back to the other one', () => {
+  const p = { affiliation: 'Malaysiakini', affiliationZh: '當今大馬' };
+  assert.equal(affiliationFor(p, 'en'), 'Malaysiakini');
+  assert.equal(affiliationFor(p, 'zh'), '當今大馬');
+  assert.equal(affiliationFor({ affiliation: 'TaiwanPlus', affiliationZh: '' }, 'zh'), 'TaiwanPlus');
+  assert.deepEqual(projects.filter((x) => !affiliationFor(x, 'en') || !affiliationFor(x, 'zh')).map((x) => x.name), []);
 });

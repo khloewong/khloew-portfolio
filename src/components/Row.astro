@@ -3,7 +3,7 @@
 import Thumb from './Thumb.astro';
 import WorkLink from './WorkLink.astro';
 import WorkTitle from './WorkTitle.astro';
-import { metaLine, roleFor } from '../lib/projects.js';
+import { affiliationFor, metaLine, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
 import { langCode } from '../i18n/ui.js';
 const { p, lang, layout, mode } = Astro.props;
@@ -18,7 +18,7 @@ const summary = layout === 'articles' && (lang === 'zh' ? p.descriptionAlt : p.d
     <span class="row-text">
       <WorkTitle p={p} lang={lang} href={href} />
       {original && <span class="title-original" lang={langCode('zh')}>{original}</span>}
-      <span class="meta">{metaLine(roleFor(p, lang), mode !== 'affiliation' && p.affiliation, p.year)}</span>
+      <span class="meta">{metaLine(roleFor(p, lang), mode !== 'affiliation' && affiliationFor(p, lang), p.year)}</span>
       {summary && <span class="summary">{summary}</span>}
     </span>
   </WorkLink>

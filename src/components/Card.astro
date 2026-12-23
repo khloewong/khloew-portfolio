@@ -3,7 +3,7 @@
 import Thumb from './Thumb.astro';
 import WorkLink from './WorkLink.astro';
 import WorkTitle from './WorkTitle.astro';
-import { metaLine, roleFor } from '../lib/projects.js';
+import { affiliationFor, metaLine, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
 const { p, lang } = Astro.props;
 const href = projectLink(p, lang);
@@ -11,7 +11,7 @@ const href = projectLink(p, lang);
 <li class="card">
   <WorkLink href={href}>
     <Thumb p={p} ratio="16 / 9" />
-    <span class="meta">{metaLine(p.year, p.affiliation)}</span>
+    <span class="meta">{metaLine(p.year, affiliationFor(p, lang))}</span>
     <WorkTitle p={p} lang={lang} href={href} />
     {p.role && <span class="role">{roleFor(p, lang)}</span>}
   </WorkLink>

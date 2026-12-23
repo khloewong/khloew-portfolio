@@ -31,7 +31,8 @@ export function loadProjects() {
         themes: split(r['Themes (; separated)']),
         languages: split(r.Language),
         year: parseInt(r.Year, 10) || null,
-        affiliation: r.Affiliation,
+        affiliation: r['Affiliation in English'],
+        affiliationZh: r['Affiliation in Chinese'],
         role: r['Role / designation'],
         link: r['Link URL'],
         linkAlt: r['Link URL (other language)'],
@@ -53,6 +54,7 @@ export const featuredProjects = (projects) => projects.filter((p) => p.featured)
 // ---------- Text in the visitor's language. Anything without a translation stays as typed. ----------
 export const label = (obj, lang) => obj[lang] || obj.en;
 export const roleFor = (p, lang) => UI[lang].roles[p.role] || p.role;
+export const affiliationFor = (p, lang) => (lang === 'zh' ? p.affiliationZh || p.affiliation : p.affiliation || p.affiliationZh);
 export const themeFor = (theme, lang) => UI[lang].themes[theme] || theme;
 export const titleFor = (p, lang) => (p.nameLang !== lang && p.nameAlt ? { text: p.nameAlt, lang } : { text: p.name, lang: p.nameLang });
 // "Journalist · Malaysiakini · 2021", skipping whatever is blank.
@@ -94,8 +96,8 @@ export function groupByLanguage(projects, lang) {
 }
 
 export function groupByAffiliation(projects, lang) {
-  const groups = unique(projects.map((p) => p.affiliation).filter(Boolean))
-    .map((n, i) => ({ id: `affiliation-${i}`, title: n, items: projects.filter((p) => p.affiliation === n) }))
+  const groups = unique(projects.map((p) => affiliationFor(p, lang)).filter(Boolean))
+    .map((n, i) => ({ id: `affiliation-${i}`, title: n, items: projects.filter((p) => affiliationFor(p, lang) === n) }))
     .sort(bySize);
-  return withOther(groups, 'affiliation-other', projects.filter((p) => !p.affiliation), lang);
+  return withOther(groups, 'affiliation-other', projects.filter((p) => !affiliationFor(p, lang)), lang);
 }

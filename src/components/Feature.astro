@@ -1,7 +1,7 @@
 ---
 // Text block with project facts (Research).
 import NewTab from './NewTab.astro';
-import { roleFor, themeFor, titleFor } from '../lib/projects.js';
+import { affiliationFor, roleFor, themeFor, titleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
 import { UI, langCode } from '../i18n/ui.js';
 const { p, lang } = Astro.props;
@@ -11,7 +11,7 @@ const href = projectLink(p, lang);
 const link = { href, target: '_blank', rel: 'noopener noreferrer' };
 const facts = [
   [t.theme, p.themes.map((theme) => themeFor(theme, lang)).join(', ')],
-  [t.affiliation, p.affiliation],
+  [t.affiliation, affiliationFor(p, lang)],
   [t.year, p.year],
   [t.role, roleFor(p, lang)],
 ].filter(([, value]) => value);

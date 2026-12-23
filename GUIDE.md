@@ -66,7 +66,7 @@ Leave `customDomainLive` as `false` and `includeDrafts` as `true` for now.
 How each column is used:
 - **Project area** and **Format** decide where a project appears. A blank Format places it under "Other" in its area.
 - **Medium** (Text, Video, Interactive, Audio, Visual) groups the Journalism page by default.
-- Each area page has a "Group by" bar. Its options are listed per area in `GROUPINGS` in `src/components/AreaPage.astro`; the first is the default. Affiliation uses the **Affiliation** column, so spell each name the same way every time.
+- Each area page has a "Group by" bar. Its options are listed per area in `GROUPINGS` in `src/components/AreaPage.astro`; the first is the default. Affiliation uses the **Affiliation in English** and **Affiliation in Chinese** columns (each page shows its own language), so spell each name the same way every time.
 - **Year** and **Affiliation** show on cards. **Role** and **Key impacts** also show on Research blocks.
 - **Title in other language** and **Description in other language**: fill only where you have a translation. If the original title is Chinese, type the English title here, and the reverse. Visitors reading in the other language see the translation. Otherwise they see the original title.
 - A row appears if Status is `Published`. `Draft` rows show only while `includeDrafts` is `true`.
