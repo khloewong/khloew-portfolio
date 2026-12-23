@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import GroupSet from './GroupSet.astro';
 import { UI } from '../i18n/ui.js';
 import { areas } from '../lib/categories.js';
-import { loadProjects, groupByFormat, groupByYear, groupByOutlet, groupByLanguage, groupByTheme, label } from '../lib/projects.js';
+import { loadProjects, groupByFormat, groupByYear, groupByAffiliation, groupByLanguage, groupByTheme, label } from '../lib/projects.js';
 import { route } from '../lib/url.js';
 
 const { area, lang } = Astro.props;
@@ -13,14 +13,23 @@ const title = label(area, lang);
 const projects = loadProjects().filter((p) => p.area === area);
 // Neighbouring areas, in the same order as the menu.
 const [prev, next] = [area.number - 1, area.number + 1].map((n) => areas.find((a) => a.number === n));
-// The "Group by" buttons. The first one is shown when the page opens.
-const modes = [
-  { key: 'format', label: t.byFormat, groups: groupByFormat(area, projects, lang) },
-  layout === 'articles' && { key: 'theme', label: t.byTheme, groups: groupByTheme(projects, lang) },
-  { key: 'year', label: t.byYear, groups: groupByYear(projects, lang) },
-  (layout === 'opinion' || layout === 'research') && { key: 'outlet', label: t.byOutlet, groups: groupByOutlet(projects, lang) },
-  { key: 'language', label: t.byLanguage, groups: groupByLanguage(projects, lang) },
-].filter(Boolean);
+// The "Group by" buttons of each area, by URL slug. The first one is shown when the page opens.
+const GROUPINGS = {
+  'articles-features': ['format', 'theme', 'year', 'language'],
+  'video-production': ['format', 'year', 'affiliation'],
+  'visual-storytelling': ['year', 'theme'],
+  research: ['format', 'year', 'affiliation', 'language'],
+  'public-sharing': ['format', 'year', 'affiliation', 'language'],
+};
+const options = {
+  format: { label: t.byFormat, groups: () => groupByFormat(area, projects, lang) },
+  theme: { label: t.byTheme, groups: () => groupByTheme(projects, lang) },
+  year: { label: t.byYear, groups: () => groupByYear(projects, lang) },
+  affiliation: { label: t.affiliation, groups: () => groupByAffiliation(projects, lang) },
+  language: { label: t.byLanguage, groups: () => groupByLanguage(projects, lang) },
+};
+const modes = (GROUPINGS[area.slug] || ['format', 'year', 'language'])
+  .map((key) => ({ key, label: options[key].label, groups: options[key].groups() }));
 ---
 <Base title={title} lang={lang} current={area.slug} path={`work/${area.slug}/`}>
   <div class="wrap">

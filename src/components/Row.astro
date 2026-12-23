@@ -5,8 +5,11 @@ import WorkLink from './WorkLink.astro';
 import WorkTitle from './WorkTitle.astro';
 import { metaLine, roleFor } from '../lib/projects.js';
 import { projectLink } from '../lib/project-links.js';
+import { langCode } from '../i18n/ui.js';
 const { p, lang, layout, mode } = Astro.props;
 const href = projectLink(p, lang);
+// English pages also show the original Chinese title of a translated article.
+const original = layout === 'articles' && lang === 'en' && p.nameLang === 'zh' && p.nameAlt && p.name;
 const summary = layout === 'articles' && (lang === 'zh' ? p.descriptionAlt : p.description);
 ---
 <li class={p.thumb ? 'row has-img' : 'row'}>
@@ -14,7 +17,8 @@ const summary = layout === 'articles' && (lang === 'zh' ? p.descriptionAlt : p.d
     {p.thumb && <Thumb p={p} ratio="4 / 3" />}
     <span class="row-text">
       <WorkTitle p={p} lang={lang} href={href} />
-      <span class="meta">{metaLine(roleFor(p, lang), mode !== 'outlet' && p.affiliation, p.year)}</span>
+      {original && <span class="title-original" lang={langCode('zh')}>{original}</span>}
+      <span class="meta">{metaLine(roleFor(p, lang), mode !== 'affiliation' && p.affiliation, p.year)}</span>
       {summary && <span class="summary">{summary}</span>}
     </span>
   </WorkLink>

@@ -93,9 +93,9 @@ export function groupByLanguage(projects, lang) {
   return withOther(groups, 'language-other', projects.filter((p) => !p.languages.some((n) => n in names)), lang);
 }
 
-export function groupByOutlet(projects, lang) {
+export function groupByAffiliation(projects, lang) {
   const groups = unique(projects.map((p) => p.affiliation).filter(Boolean))
-    .map((n, i) => ({ id: `outlet-${i}`, title: n, items: projects.filter((p) => p.affiliation === n) }))
+    .map((n, i) => ({ id: `affiliation-${i}`, title: n, items: projects.filter((p) => p.affiliation === n) }))
     .sort(bySize);
-  return withOther(groups, 'outlet-other', projects.filter((p) => !p.affiliation), lang);
+  return withOther(groups, 'affiliation-other', projects.filter((p) => !p.affiliation), lang);
 }
