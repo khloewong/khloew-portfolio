@@ -960,7 +960,7 @@ h4 {
 .area ul {
   display: grid;
   gap: .7rem;
-  font-size: max(var(--text-min), 1.6875rem * var(--text-scale));
+  font-size: max(var(--text-min), 1rem * var(--text-scale));
 }
 
 .area li {
@@ -1001,7 +1001,7 @@ h4 {
   }
 
   .area ul {
-    font-size: max(var(--text-min), 1.1rem * var(--text-scale));
+    font-size: max(var(--text-min), 1rem * var(--text-scale));
   }
 }
 
